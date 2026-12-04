@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dire Dawa Free Trade Zone Information Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased">
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Info Panel -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-blue-200 font-semibold">Industrial Parks Development Corp.</p>
+          <h1 class="mt-2 text-2xl sm:text-3xl font-bold leading-tight">Dire Dawa Free Trade Zone Information Desk</h1>
+          <p class="mt-3 text-sm text-blue-100 leading-relaxed">
+            Centralized portal for zone organizational structure and department document search, filtering, and downloads.
+          </p>
+
+          <ul class="mt-6 space-y-3 text-xs sm:text-sm text-blue-50">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold text-xs">1</span>
+              <span><strong>Organizational Structure:</strong> Browse divisions, departments, and units with instant filtering.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold text-xs">2</span>
+              <span><strong>Department Documents:</strong> Search by keyword or department and download official files.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold text-xs">3</span>
+              <span><strong>Role-Based Access:</strong> Admin manages structure, documents, and credentials; Members have read-only access.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-8 pt-4 border-t border-white/15 text-xs text-blue-200">
+          Dire Dawa Free Trade Zone &bull; Mobile &amp; Desktop Ready
+        </div>
+      </div>
+
+      <!-- Right Login Form (No Quick-Access Buttons, No Visible Default Passwords) -->
+      <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-white">
+        <div class="mb-6">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Authorized Access Only
+          </span>
+          <h2 class="mt-3 text-xl sm:text-2xl font-bold text-slate-900">Sign In to Information Desk</h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-500">
+            Enter the email address and password assigned to you by the Dire Dawa Free Trade Zone Administrator.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Email Address
+            </label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="name@diredawa.org"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600"
+            />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Password
+            </label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter your assigned password"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600"
+            />
+          </div>
+
+          <div id="login-error" role="alert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-medium text-rose-700"></div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            Sign In to Information Desk
+          </button>
+        </form>
+
+        <p class="mt-6 text-xs text-slate-400">
+          Contact your Dire Dawa Free Trade Zone Administrator if you need account access or a password reset.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL VIEW -->
+  <section id="portal-view" class="hidden min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="bg-brand-900 text-white sticky top-0 z-20 shadow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Dire Dawa Free Trade Zone</p>
+          <h1 class="text-base sm:text-lg font-bold">Information Desk &amp; Organizational Portal</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div id="current-user-name" class="text-xs sm:text-sm font-semibold"></div>
+            <div id="current-user-role" class="text-[11px] text-blue-200 uppercase tracking-wide"></div>
+          </div>
+          <button
+            id="logout-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200">
+      <div id="portal-tabs" class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto py-2.5">
+        <button data-tab="org" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-brand-700 text-white whitespace-nowrap cursor-pointer">
+          Organizational Structure
+        </button>
+        <button data-tab="docs" type="button" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap cursor-pointer">
+          Department Documents
+        </button>
+        <button id="admin-tab-btn" data-tab="admin" type="button" class="hidden tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 whitespace-nowrap cursor-pointer">
+          Admin Console
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ORG STRUCTURE PANEL -->
+      <div id="panel-org" class="portal-panel space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Organizational Structure</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Select any department or unit to filter related documents.</p>
+          </div>
+          <button id="clear-dept-filter-btn" type="button" class="hidden self-start sm:self-auto px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+            Show All Departments
+          </button>
+        </div>
+
+        <div id="org-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- DOCUMENTS PANEL -->
+      <div id="panel-docs" class="portal-panel hidden space-y-5">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+          <input
+            id="doc-search"
+            type="search"
+            placeholder="Search documents by title, code, or keyword..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600"
+          />
+          <select
+            id="doc-dept-filter"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"
+          >
+            <option value="ALL">All Departments</option>
+          </select>
+        </div>
+
+        <div id="docs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- ADMIN CONSOLE PANEL -->
+      <div id="panel-admin" class="portal-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Add Department / Unit -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Add Organizational Unit / Department</h3>
+            <form id="add-org-form" class="space-y-3">
+              <input id="org-name" type="text" required placeholder="Department / Unit Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <input id="org-head" type="text" required placeholder="Lead / Director Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <textarea id="org-desc" rows="2" required placeholder="Key responsibilities..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                Add Department
+              </button>
+            </form>
+          </div>
+
+          <!-- Add Document Record -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-base font-bold text-slate-900">Add Department Document</h3>
+            <form id="add-doc-form" class="space-y-3">
+              <input id="doc-title" type="text" required placeholder="Document Title (e.g., Investor Licensing Guide)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <select id="doc-dept-select" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+              <input id="doc-url" type="text" required placeholder="File Path or URL (e.g., docs/licensing-guide.pdf)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+                Add Document
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- User & Password Management -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Authorized Accounts &amp; Passwords</h3>
+            <p class="text-xs text-slate-500">Create new member accounts or update passwords in this browser session.</p>
+          </div>
+
+          <form id="add-user-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="new-user-name" type="text" required placeholder="Full Name" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input id="new-user-email" type="email" required placeholder="user@diredawa.org" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input id="new-user-password" type="text" required placeholder="Assign Password" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold cursor-pointer">
+              Add Member Account
+            </button>
+          </form>
+
+          <div id="users-list" class="divide-y divide-slate-100 border-t border-slate-100 pt-2"></div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <script>
+    (function () {
+      // Edit these assigned credentials as needed before uploading to GitHub
+      const DEFAULT_USERS = [
+        { name: "Zone Administrator", email: "admin@diredawa.org", password: "ChangeMeAdmin123!", role: "admin" },
+        { name: "Information Desk Member", email: "member@diredawa.org", password: "ChangeMeMember123!", role: "member" }
+      ];
+
+      const DEFAULT_ORG = [
+        { id: "mgmt", name: "Free Trade Zone Management & Operations", head: "Zone Director", desc: "Oversees daily zone operations, investor facilitation, customs coordination, and service delivery." },
+        { id: "ict", name: "ICT & Information Systems", head: "ICT Lead", desc: "Maintains network infrastructure, digital portals, data systems, and information desk services." },
+        { id: "invest", name: "Investment & Aftercare Services", head: "Investment Head", desc: "Supports registered investors, licensing guidance, aftercare follow-up, and complaint tracking." }
+      ];
+
+      const DEFAULT_DOCS = [
+        { id: "d1", title: "DDFTZ Organizational Chart & Mandate", dept: "Free Trade Zone Management & Operations", url: "docs/ddftz-org-structure.pdf" },
+        { id: "d2", title: "Information Desk & Portal User Guide", dept: "ICT & Information Systems", url: "docs/information-desk-guide.pdf" },
+        { id: "d3", title: "Investor Aftercare & Service Request SOP", dept: "Investment & Aftercare Services", url: "docs/investor-aftercare-sop.pdf" }
+      ];
+
+      const STORAGE_KEYS = {
+        users: "ddftz_portal_users_v1",
+        org: "ddftz_portal_org_v1",
+        docs: "ddftz_portal_docs_v1",
+        session: "ddftz_portal_session_v1"
+      };
+
+      function loadState(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+        } catch (err) {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      function saveState(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      let users = loadState(STORAGE_KEYS.users, DEFAULT_USERS);
+      let orgUnits = loadState(STORAGE_KEYS.org, DEFAULT_ORG);
+      let documents = loadState(STORAGE_KEYS.docs, DEFAULT_DOCS);
+      let currentUser = null;
+      let activeDeptFilter = "ALL";
+
+      const loginView = document.getElementById("login-view");
+      const portalView = document.getElementById("portal-view");
+      const loginForm = document.getElementById("login-form");
+      const loginEmail = document.getElementById("login-email");
+      const loginPassword = document.getElementById("login-password");
+      const loginError = document.getElementById("login-error");
+
+      function showLoginError(msg) {
+        loginError.textContent = msg;
+        loginError.classList.remove("hidden");
+      }
+
+      function clearLoginError() {
+        loginError.textContent = "";
+        loginError.classList.add("hidden");
+      }
+
+      function enterPortal(user) {
+        currentUser = user;
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.session, JSON.stringify(user));
+        } catch (err) {}
+
+        loginView.classList.add("hidden");
+        portalView.classList.remove("hidden");
+
+        document.getElementById("current-user-name").textContent = user.name;
+        document.getElementById("current-user-role").textContent = user.role === "admin" ? "Administrator (Full Access)" : "Member (Read-Only)";
+
+        const adminTabBtn = document.getElementById("admin-tab-btn");
+        if (user.role === "admin") {
+          adminTabBtn.classList.remove("hidden");
+        } else {
+          adminTabBtn.classList.add("hidden");
+        }
+
+        switchTab("org");
+        renderAll();
+      }
+
+      function logout() {
+        currentUser = null;
+        try {
+          sessionStorage.removeItem(STORAGE_KEYS.session);
+        } catch (err) {}
+        loginForm.reset();
+        clearLoginError();
+        portalView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+
+      loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearLoginError();
+
+        const emailVal = (loginEmail.value || "").trim().toLowerCase();
+        const passVal = loginPassword.value || "";
+
+        if (!emailVal || !passVal) {
+          showLoginError("Please enter both your email address and assigned password.");
+          return;
+        }
+
+        const found = users.find(
+          (u) => u.email.trim().toLowerCase() === emailVal && u.password === passVal
+        );
+
+        if (!found) {
+          showLoginError("Invalid email address or password. Please verify your assigned credentials.");
+          return;
+        }
+
+        enterPortal({ name: found.name, email: found.email, role: found.role });
+      });
+
+      document.getElementById("logout-btn").addEventListener("click", logout);
+
+      function switchTab(tabName) {
+        if (tabName === "admin" && (!currentUser || currentUser.role !== "admin")) {
+          tabName = "org";
+        }
+
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.tab === tabName;
+          btn.classList.toggle("bg-brand-700", isActive);
+          btn.classList.toggle("text-white", isActive);
+          btn.classList.toggle("text-slate-600", !isActive);
+          btn.classList.toggle("hover:bg-slate-100", !isActive);
+        });
+
+        document.querySelectorAll(".portal-panel").forEach((panel) => {
+          panel.classList.add("hidden");
+        });
+        const targetPanel = document.getElementById("panel-" + tabName);
+        if (targetPanel) targetPanel.classList.remove("hidden");
+      }
+
+      document.getElementById("portal-tabs").addEventListener("click", function (event) {
+        const btn = event.target.closest(".tab-btn");
+        if (!btn) return;
+        switchTab(btn.dataset.tab);
+      });
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderOrg() {
+        const grid = document.getElementById("org-grid");
+        const clearBtn = document.getElementById("clear-dept-filter-btn");
+        clearBtn.classList.toggle("hidden", activeDeptFilter === "ALL");
+
+        grid.innerHTML = orgUnits.map((unit) => {
+          const isSelected = activeDeptFilter === unit.name;
+          return `
+            <div class="bg-white rounded-2xl border ${isSelected ? "border-brand-600 ring-2 ring-brand-100" : "border-slate-200"} p-5 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(unit.head)}</div>
+                <h3 class="mt-1 text-base font-bold text-slate-900">${escapeHtml(unit.name)}</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(unit.desc)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                <button
+                  type="button"
+                  data-filter-dept="${escapeHtml(unit.name)}"
+                  class="filter-dept-btn text-xs font-semibold text-brand-700 hover:underline cursor-pointer"
+                >
+                  View Department Documents &rarr;
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".filter-dept-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            activeDeptFilter = btn.dataset.filterDept;
+            document.getElementById("doc-dept-filter").value = activeDeptFilter;
+            switchTab("docs");
+            renderDocs();
+            renderOrg();
+          });
+        });
+      }
+
+      document.getElementById("clear-dept-filter-btn").addEventListener("click", function () {
+        activeDeptFilter = "ALL";
+        document.getElementById("doc-dept-filter").value = "ALL";
+        renderOrg();
+        renderDocs();
+      });
+
+      function populateDeptSelects() {
+        const filterSelect = document.getElementById("doc-dept-filter");
+        const adminSelect = document.getElementById("doc-dept-select");
+        const currentFilter = filterSelect.value || "ALL";
+
+        filterSelect.innerHTML = `<option value="ALL">All Departments</option>` + orgUnits.map(
+          (u) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`
+        ).join("");
+        filterSelect.value = orgUnits.some((u) => u.name === currentFilter) ? currentFilter : "ALL";
+
+        adminSelect.innerHTML = orgUnits.map(
+          (u) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`
+        ).join("");
+      }
+
+      function renderDocs() {
+        const list = document.getElementById("docs-list");
+        const query = (document.getElementById("doc-search").value || "").trim().toLowerCase();
+        const deptVal = document.getElementById("doc-dept-filter").value || "ALL";
+        activeDeptFilter = deptVal;
+        document.getElementById("clear-dept-filter-btn").classList.toggle("hidden", activeDeptFilter === "ALL");
+
+        const filtered = documents.filter((doc) => {
+          const matchesDept = deptVal === "ALL" || doc.dept === deptVal;
+          const matchesText = !query ||
+            doc.title.toLowerCase().includes(query) ||
+            doc.dept.toLowerCase().includes(query) ||
+            doc.url.toLowerCase().includes(query);
+          return matchesDept && matchesText;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="col-span-full bg-white p-6 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No matching documents found.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map((doc) => `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800">${escapeHtml(doc.dept)}</span>
+              <h4 class="mt-2 text-base font-bold text-slate-900">${escapeHtml(doc.title)}</h4>
+              <p class="mt-1 text-xs text-slate-500 break-all">${escapeHtml(doc.url)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <a
+                href="${escapeHtml(doc.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-semibold text-brand-700 hover:underline"
+              >
+                Open / Download
+              </a>
+              ${currentUser && currentUser.role === "admin" ? `
+                <button type="button" data-del-doc="${escapeHtml(doc.id)}" class="del-doc-btn text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                  Remove
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        list.querySelectorAll(".del-doc-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            documents = documents.filter((d) => d.id !== btn.dataset.delDoc);
+            saveState(STORAGE_KEYS.docs, documents);
+            renderDocs();
+          });
+        });
+      }
+
+      document.getElementById("doc-search").addEventListener("input", renderDocs);
+      document.getElementById("doc-dept-filter").addEventListener("change", function () {
+        renderOrg();
+        renderDocs();
+      });
+
+      function renderUsers() {
+        const container = document.getElementById("users-list");
+        if (!currentUser || currentUser.role !== "admin") return;
+
+        container.innerHTML = users.map((u, idx) => `
+          <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+            <div>
+              <span class="font-semibold text-slate-900">${escapeHtml(u.name)}</span>
+              <span class="text-slate-500">(${escapeHtml(u.email)})</span>
+              <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-semibold ${u.role === "admin" ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-700"}">${escapeHtml(u.role)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" data-pass-idx="${idx}" value="${escapeHtml(u.password)}" class="pass-input px-2.5 py-1 rounded-lg border border-slate-300 text-xs w-36" />
+              <button type="button" data-save-pass="${idx}" class="save-pass-btn px-2.5 py-1 rounded-lg bg-brand-700 text-white text-xs font-semibold cursor-pointer">Save</button>
+              ${u.role !== "admin" ? `<button type="button" data-del-user="${idx}" class="del-user-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold cursor-pointer">Delete</button>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        container.querySelectorAll(".save-pass-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.dataset.savePass);
+            const input = container.querySelector(`.pass-input[data-pass-idx="${idx}"]`);
+            if (input && input.value.trim()) {
+              users[idx].password = input.value.trim();
+              saveState(STORAGE_KEYS.users, users);
+              btn.textContent = "Saved";
+              setTimeout(() => { btn.textContent = "Save"; }, 1200);
+            }
+          });
+        });
+
+        container.querySelectorAll(".del-user-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.dataset.delUser);
+            users.splice(idx, 1);
+            saveState(STORAGE_KEYS.users, users);
+            renderUsers();
+          });
+        });
+      }
+
+      document.getElementById("add-org-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "admin") return;
+        const name = document.getElementById("org-name").value.trim();
+        const head = document.getElementById("org-head").value.trim();
+        const desc = document.getElementById("org-desc").value.trim();
+        if (!name || !head || !desc) return;
+        orgUnits.push({ id: "org_" + Date.now(), name, head, desc });
+        saveState(STORAGE_KEYS.org, orgUnits);
+        e.target.reset();
+        renderAll();
+      });
+
+      document.getElementById("add-doc-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "admin") return;
+        const title = document.getElementById("doc-title").value.trim();
+        const dept = document.getElementById("doc-dept-select").value;
+        const url = document.getElementById("doc-url").value.trim();
+        if (!title || !dept || !url) return;
+        documents.push({ id: "doc_" + Date.now(), title, dept, url });
+        saveState(STORAGE_KEYS.docs, documents);
+        e.target.reset();
+        renderDocs();
+      });
+
+      document.getElementById("add-user-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "admin") return;
+        const name = document.getElementById("new-user-name").value.trim();
+        const email = document.getElementById("new-user-email").value.trim().toLowerCase();
+        const password = document.getElementById("new-user-password").value.trim();
+        if (!name || !email || !password) return;
+        users.push({ name, email, password, role: "member" });
+        saveState(STORAGE_KEYS.users, users);
+        e.target.reset();
+        renderUsers();
+      });
+
+      function renderAll() {
+        populateDeptSelects();
+        renderOrg();
+        renderDocs();
+        renderUsers();
+      }
+
+      try {
+        const savedSession = sessionStorage.getItem(STORAGE_KEYS.session);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.email && parsed.role) {
+            enterPortal(parsed);
+          }
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>
