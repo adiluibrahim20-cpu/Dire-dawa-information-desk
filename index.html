@@ -166,14 +166,19 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900">Organizational Structure</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Select any department or unit to filter related documents.</p>
+            <p class="text-xs sm:text-sm text-slate-500">Hierarchical tree view of zone leadership, divisions, departments, and operational units.</p>
           </div>
-          <button id="clear-dept-filter-btn" type="button" class="hidden self-start sm:self-auto px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
-            Show All Departments
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="expand-all-org-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Expand All
+            </button>
+            <button id="clear-dept-filter-btn" type="button" class="hidden px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Show All Departments
+            </button>
+          </div>
         </div>
 
-        <div id="org-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="org-tree-container" class="space-y-4"></div>
       </div>
 
       <!-- DOCUMENTS PANEL -->
@@ -262,27 +267,39 @@
       const DEFAULT_ORG = [
         {
           id: "mgmt",
-          division: "Executive & Operations Division",
+          level: "Tier 1 • Executive & Operations",
           name: "Free Trade Zone Management & Operations",
           head: "Zone Director",
-          subunits: ["Zone Administration", "Customs & Trade Facilitation", "Site Operations & Security"],
-          desc: "Oversees daily zone operations, investor facilitation, customs coordination, and service delivery."
+          desc: "Oversees daily zone operations, investor facilitation, customs coordination, and service delivery.",
+          children: [
+            { name: "Zone Administration & Secretariat", head: "Admin Head", desc: "Coordinates governance, correspondence, HR, and administrative operations." },
+            { name: "Customs, Trade & Logistics Facilitation", head: "Facilitation Lead", desc: "Supports import/export clearance, bonded movement, and trade compliance." },
+            { name: "Site Operations, Safety & Security", head: "Operations Lead", desc: "Manages zone infrastructure readiness, utilities coordination, and perimeter security." }
+          ]
         },
         {
           id: "ict",
-          division: "Corporate Services Division",
+          level: "Tier 2 • Digital & Information Systems",
           name: "ICT & Information Systems",
           head: "ICT Lead",
-          subunits: ["Information Desk & Portal", "Network & Infrastructure", "Records & Data Systems"],
-          desc: "Maintains network infrastructure, digital portals, data systems, and information desk services."
+          desc: "Maintains network infrastructure, digital portals, data systems, and information desk services.",
+          children: [
+            { name: "Information Desk & Portal Services", head: "Desk Coordinator", desc: "Publishes official guidance, organizational directory, and downloadable resources." },
+            { name: "Network, Cloud & Hardware Systems", head: "Systems Engineer", desc: "Supports LAN/Wi-Fi connectivity, servers, and device reliability." },
+            { name: "Records, Archiving & Data Management", head: "Records Officer", desc: "Organizes departmental documentation, version control, and information retrieval." }
+          ]
         },
         {
           id: "invest",
-          division: "Investor Relations Division",
+          level: "Tier 3 • Investor Support & Aftercare",
           name: "Investment & Aftercare Services",
           head: "Investment Head",
-          subunits: ["Licensing & Onboarding", "Investor Aftercare", "Service Requests & Complaints"],
-          desc: "Supports registered investors, licensing guidance, aftercare follow-up, and complaint tracking."
+          desc: "Supports registered investors, licensing guidance, aftercare follow-up, and complaint tracking.",
+          children: [
+            { name: "Investor Onboarding & Licensing Desk", head: "Licensing Officer", desc: "Guides prospective and licensed enterprises through setup requirements." },
+            { name: "Aftercare & Operational Retention", head: "Aftercare Specialist", desc: "Conducts regular check-ins to resolve operational bottlenecks early." },
+            { name: "Service Requests & Grievance Resolution", head: "Case Coordinator", desc: "Logs, tracks, and follows up on investor inquiries and complaints." }
+          ]
         }
       ];
 
@@ -294,7 +311,7 @@
 
       const STORAGE_KEYS = {
         users: "ddftz_portal_users_v1",
-        org: "ddftz_portal_org_v2",
+        org: "ddftz_portal_org_v3",
         docs: "ddftz_portal_docs_v1",
         session: "ddftz_portal_session_v1"
       };
@@ -321,6 +338,8 @@
       let documents = loadState(STORAGE_KEYS.docs, DEFAULT_DOCS);
       let currentUser = null;
       let activeDeptFilter = "ALL";
+      let expandedBranches = {};
+      orgUnits.forEach((u, idx) => { expandedBranches[u.id || idx] = true; });
 
       const loginView = document.getElementById("login-view");
       const portalView = document.getElementById("portal-view");
@@ -434,46 +453,67 @@
       }
 
       function renderOrg() {
-        const grid = document.getElementById("org-grid");
+        const container = document.getElementById("org-tree-container");
         const clearBtn = document.getElementById("clear-dept-filter-btn");
         clearBtn.classList.toggle("hidden", activeDeptFilter === "ALL");
 
-        grid.innerHTML = orgUnits.map((unit) => {
+        container.innerHTML = orgUnits.map((unit, idx) => {
+          const branchId = unit.id || ("branch_" + idx);
+          const isExpanded = expandedBranches[branchId] !== false;
           const isSelected = activeDeptFilter === unit.name;
-          const divisionBadge = unit.division
-            ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-800 mb-2">${escapeHtml(unit.division)}</span>`
-            : "";
-          const subunitsList = Array.isArray(unit.subunits) && unit.subunits.length
-            ? `<div class="mt-3 pt-3 border-t border-slate-100">
-                 <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Units &amp; Sub-Departments</div>
-                 <ul class="space-y-1 text-xs text-slate-600">
-                   ${unit.subunits.map((sub) => `<li class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span><span>${escapeHtml(sub)}</span></li>`).join("")}
-                 </ul>
-               </div>`
-            : "";
+          const children = Array.isArray(unit.children) ? unit.children : [];
+
           return `
-            <div class="bg-white rounded-2xl border ${isSelected ? "border-brand-600 ring-2 ring-brand-100" : "border-slate-200"} p-5 shadow-sm flex flex-col justify-between">
-              <div>
-                ${divisionBadge}
-                <div class="text-xs font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(unit.head)}</div>
-                <h3 class="mt-1 text-base font-bold text-slate-900">${escapeHtml(unit.name)}</h3>
-                <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(unit.desc)}</p>
-                ${subunitsList}
+            <div class="bg-white rounded-2xl border ${isSelected ? "border-brand-600 ring-2 ring-brand-100" : "border-slate-200"} shadow-sm overflow-hidden">
+              <div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-slate-50/70 border-b border-slate-100">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand-100 text-brand-900">
+                      ${escapeHtml(unit.level || "Department")}
+                    </span>
+                    <span class="text-xs font-semibold text-brand-700">${escapeHtml(unit.head)}</span>
+                  </div>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(unit.name)}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 max-w-3xl">${escapeHtml(unit.desc)}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-filter-dept="${escapeHtml(unit.name)}"
+                    class="filter-dept-btn px-3 py-1.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    Documents (${documents.filter((d) => d.dept === unit.name).length})
+                  </button>
+                  ${children.length > 0 ? `
+                    <button
+                      type="button"
+                      data-toggle-branch="${escapeHtml(branchId)}"
+                      class="toggle-branch-btn px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer"
+                    >
+                      ${isExpanded ? "Hide Units" : "Show Units (" + children.length + ")"}
+                    </button>
+                  ` : ""}
+                </div>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
-                <button
-                  type="button"
-                  data-filter-dept="${escapeHtml(unit.name)}"
-                  class="filter-dept-btn text-xs font-semibold text-brand-700 hover:underline cursor-pointer"
-                >
-                  View Department Documents &rarr;
-                </button>
-              </div>
+
+              ${children.length > 0 && isExpanded ? `
+                <div class="p-4 sm:p-5 bg-white">
+                  <div class="pl-3 sm:pl-5 border-l-2 border-brand-200 grid grid-cols-1 md:grid-cols-3 gap-3">
+                    ${children.map((sub) => `
+                      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">${escapeHtml(sub.head)}</div>
+                        <div class="mt-0.5 text-sm font-bold text-slate-900">${escapeHtml(sub.name)}</div>
+                        <p class="mt-1 text-xs text-slate-600 leading-relaxed">${escapeHtml(sub.desc)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
             </div>
           `;
         }).join("");
 
-        grid.querySelectorAll(".filter-dept-btn").forEach((btn) => {
+        container.querySelectorAll(".filter-dept-btn").forEach((btn) => {
           btn.addEventListener("click", function () {
             activeDeptFilter = btn.dataset.filterDept;
             document.getElementById("doc-dept-filter").value = activeDeptFilter;
@@ -482,7 +522,24 @@
             renderOrg();
           });
         });
+
+        container.querySelectorAll(".toggle-branch-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const id = btn.dataset.toggleBranch;
+            expandedBranches[id] = !(expandedBranches[id] !== false);
+            renderOrg();
+          });
+        });
       }
+
+      document.getElementById("expand-all-org-btn").addEventListener("click", function () {
+        const allOpen = orgUnits.every((u, idx) => expandedBranches[u.id || ("branch_" + idx)] !== false);
+        orgUnits.forEach((u, idx) => {
+          expandedBranches[u.id || ("branch_" + idx)] = !allOpen;
+        });
+        this.textContent = allOpen ? "Expand All" : "Collapse All";
+        renderOrg();
+      });
 
       document.getElementById("clear-dept-filter-btn").addEventListener("click", function () {
         activeDeptFilter = "ALL";
@@ -616,7 +673,9 @@
         const head = document.getElementById("org-head").value.trim();
         const desc = document.getElementById("org-desc").value.trim();
         if (!name || !head || !desc) return;
-        orgUnits.push({ id: "org_" + Date.now(), name, head, desc });
+        const newId = "org_" + Date.now();
+        orgUnits.push({ id: newId, level: "Department", name, head, desc, children: [] });
+        expandedBranches[newId] = true;
         saveState(STORAGE_KEYS.org, orgUnits);
         e.target.reset();
         renderAll();
