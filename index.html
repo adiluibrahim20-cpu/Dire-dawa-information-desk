@@ -794,11 +794,21 @@
       // -------------------------------------------------------------------
       function createDefaultData() {
         const orgUnits = [
-          // Left Column: Operations Manager hierarchy + ZLD
+          // Top of All: General Manager
+          {
+            id: 'general-manager',
+            title: 'General Manager',
+            parentId: null,
+            column: 'left',
+            lead: 'Zone General Manager',
+            description: 'Executive head of Dire Dawa Free Trade Zone overseeing overall zone operations and administration.'
+          },
+
+          // Left Column under General Manager: Operations Manager, ZLD, and Other Departments
           {
             id: 'ops-mgr',
             title: 'Operations Manager',
-            parentId: null,
+            parentId: 'general-manager',
             column: 'left',
             lead: 'Zone Operations Lead',
             description: 'Oversees day-to-day trade zone operations, investor support, safety, and security.'
@@ -862,13 +872,53 @@
           {
             id: 'zld',
             title: 'ZLD (Zero Liquid Discharge)',
-            parentId: null,
+            parentId: 'general-manager',
             column: 'left',
             lead: 'Environmental & ZLD Lead',
             description: 'Industrial effluent treatment, water recycling, and environmental compliance.'
           },
+          {
+            id: 'other-departments',
+            title: 'Other Departments',
+            parentId: 'general-manager',
+            column: 'left',
+            lead: 'Specialized Support Units',
+            description: 'Legal advisory, information technology, planning, and facility support units.'
+          },
+          {
+            id: 'law',
+            title: 'Law',
+            parentId: 'other-departments',
+            column: 'left',
+            lead: 'Legal Officer',
+            description: 'Legal compliance, contracts, agreements, and regulatory guidance.'
+          },
+          {
+            id: 'it',
+            title: 'IT',
+            parentId: 'other-departments',
+            column: 'left',
+            lead: 'ICT & Systems Unit',
+            description: 'Information systems, network infrastructure, and digital support.'
+          },
+          {
+            id: 'planning',
+            title: 'Planning',
+            parentId: 'other-departments',
+            column: 'left',
+            lead: 'Planning Unit',
+            description: 'Zone planning, performance tracking, and development coordination.'
+          },
+          {
+            id: 'facility',
+            title: 'Facility',
+            parentId: 'other-departments',
+            column: 'left',
+            lead: 'Facility Unit',
+            description: 'Zone facilities, common spaces, and operational facility services.'
+          },
 
-          // Right Column: Engineering & Maintenance + Human Resources Management
+          // Right Column: Engineering & Maintenance + Resource Management and Deputy Manager
           {
             id: 'eng-maint',
             title: 'Engineering & Maintenance',
@@ -879,11 +929,11 @@
           },
           {
             id: 'hr-mgmt',
-            title: 'Human Resources Management',
+            title: 'Resource Management and Deputy Manager',
             parentId: null,
             column: 'right',
-            lead: 'HR Director',
-            description: 'Staffing, procurement support, human resources, and financial administration.'
+            lead: 'Deputy Manager / Resource Lead',
+            description: 'Staffing, purchase, human resources, and financial administration.'
           },
           {
             id: 'procurement',
@@ -892,6 +942,14 @@
             column: 'right',
             lead: 'Procurement Officer',
             description: 'Vendor sourcing, tenders, purchase orders, and supply delivery.'
+          },
+          {
+            id: 'purchase',
+            title: 'Purchase',
+            parentId: 'hr-mgmt',
+            column: 'right',
+            lead: 'Purchase Unit',
+            description: 'Direct purchasing, requisition processing, and supply acquisition.'
           },
           {
             id: 'hr-unit',
