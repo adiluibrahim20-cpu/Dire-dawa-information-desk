@@ -1614,9 +1614,9 @@
 
       // Generate a valid minimal PDF blob when no external URL or uploaded file is set
       function buildSamplePdfBlob(pdf) {
-        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\]/g, ' ');
-        const cleanDept = String(pdf.department || 'General').replace(/[()\]/g, ' ');
-        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\]/g, ' ');
+        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\\]/g, ' ');
+        const cleanDept = String(pdf.department || 'General').replace(/[()\\]/g, ' ');
+        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\\]/g, ' ');
 
         const streamContent = `BT /F1 15 Tf 48 720 Td (Dire Dawa Free Trade Zone Information Desk) Tj /F1 12 Tf 0 -28 Td (Document: ${cleanTitle}) Tj /F1 11 Tf 0 -22 Td (Department: ${cleanDept}) Tj /F1 10 Tf 0 -24 Td (Summary: ${cleanDesc}) Tj ET`;
         const objects = [
