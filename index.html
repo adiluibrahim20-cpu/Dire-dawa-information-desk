@@ -763,11 +763,96 @@
       'use strict';
 
       // -------------------------------------------------------------------
-      // 1. SAFE STORAGE WRAPPER (localStorage + in-memory fallback)
+      // 1. SAFE STORAGE WRAPPER (localStorage + IndexedDB for PDF binaries + in-memory fallback)
       // -------------------------------------------------------------------
       const STORAGE_KEY = 'dd_ftz_info_desk_v1';
+      const PDF_DB_NAME = 'dd_ftz_pdf_files_v1';
+      const PDF_STORE_NAME = 'pdf_blobs';
       let memoryFallback = null;
       let storagePersistent = true;
+      const inMemoryPdfBlobs = new Map();
+
+      function openPdfDatabase() {
+        return new Promise((resolve, reject) => {
+          if (typeof window === 'undefined' || !window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = window.indexedDB.open(PDF_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(PDF_STORE_NAME)) {
+              db.createObjectStore(PDF_STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function savePdfBlobRecord(pdfId, blob) {
+        inMemoryPdfBlobs.set(pdfId, blob);
+        try {
+          const db = await openPdfDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+            tx.objectStore(PDF_STORE_NAME).put(blob, pdfId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Keep inMemoryPdfBlobs as fallback
+        }
+      }
+
+      async function getPdfBlobRecord(pdfId) {
+        if (inMemoryPdfBlobs.has(pdfId)) {
+          return inMemoryPdfBlobs.get(pdfId);
+        }
+        try {
+          const db = await openPdfDatabase();
+          const blob = await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readonly');
+            const req = tx.objectStore(PDF_STORE_NAME).get(pdfId);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (blob) {
+            inMemoryPdfBlobs.set(pdfId, blob);
+          }
+          return blob;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function deletePdfBlobRecord(pdfId) {
+        inMemoryPdfBlobs.delete(pdfId);
+        try {
+          const db = await openPdfDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+            tx.objectStore(PDF_STORE_NAME).delete(pdfId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = String(dataUrl).split(',');
+        if (parts.length < 2) return null;
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+        const binary = atob(parts[1]);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new Blob([bytes], { type: mime });
+      }
 
       function readStorage() {
         try {
@@ -1076,14 +1161,14 @@
         activeTab: 'org',
         searchQuery: '',
         selectedDepartment: 'ALL',
-        pendingUploadDataUrl: '',
+        pendingUploadBlob: null,
         pendingUploadFileName: '',
         activePreviewPdf: null,
         activePreviewBlobUrl: null
       };
 
       function persistState() {
-        // Omit large localDataUrl from localStorage to keep storage fast and lightweight
+        // Store binary PDF files in IndexedDB and keep lightweight metadata in localStorage
         const safePdfs = state.pdfs.map(({ localDataUrl, ...rest }) => rest);
         writeStorage({
           orgUnits: state.orgUnits,
@@ -1529,38 +1614,57 @@
 
       // Generate a valid minimal PDF blob when no external URL or uploaded file is set
       function buildSamplePdfBlob(pdf) {
-        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\\]/g, ' ');
-        const cleanDept = String(pdf.department || 'General').replace(/[()\\]/g, ' ');
-        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\\]/g, ' ');
+        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\]/g, ' ');
+        const cleanDept = String(pdf.department || 'General').replace(/[()\]/g, ' ');
+        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\]/g, ' ');
 
         const streamContent = `BT /F1 15 Tf 48 720 Td (Dire Dawa Free Trade Zone Information Desk) Tj /F1 12 Tf 0 -28 Td (Document: ${cleanTitle}) Tj /F1 11 Tf 0 -22 Td (Department: ${cleanDept}) Tj /F1 10 Tf 0 -24 Td (Summary: ${cleanDesc}) Tj ET`;
         const objects = [
           '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
           '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
           '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
-          `4 0 obj << /Length ${streamContent.length} >> stream\n${streamContent}\nendstream endobj`,
+          `4 0 obj << /Length ${streamContent.length} >> stream
+${streamContent}
+endstream endobj`,
           '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj'
         ];
 
-        let pdfStr = '%PDF-1.4\n';
+        let pdfStr = '%PDF-1.4
+';
         const offsets = [0];
         objects.forEach(obj => {
           offsets.push(pdfStr.length);
-          pdfStr += obj + '\n';
+          pdfStr += obj + '
+';
         });
         const xrefStart = pdfStr.length;
-        pdfStr += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+        pdfStr += `xref
+0 ${objects.length + 1}
+0000000000 65535 f 
+`;
         for (let i = 1; i <= objects.length; i++) {
-          pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+          pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n 
+';
         }
-        pdfStr += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+        pdfStr += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>
+startxref
+${xrefStart}
+%%EOF`;
 
         return new Blob([pdfStr], { type: 'application/pdf' });
       }
 
-      function resolvePdfBlobOrUrl(pdf) {
-        if (pdf.localDataUrl) {
-          return { src: pdf.localDataUrl, isObjectUrl: false, label: `Uploaded file: ${pdf.fileName || 'document.pdf'}` };
+      async function resolvePdfBlobOrUrl(pdf) {
+        let uploadedBlob = await getPdfBlobRecord(pdf.id);
+        if (!uploadedBlob && pdf.localDataUrl) {
+          uploadedBlob = dataUrlToBlob(pdf.localDataUrl);
+          if (uploadedBlob) {
+            await savePdfBlobRecord(pdf.id, uploadedBlob);
+          }
+        }
+        if (uploadedBlob && uploadedBlob.size > 0) {
+          const objUrl = URL.createObjectURL(uploadedBlob);
+          return { src: objUrl, isObjectUrl: true, label: `Uploaded file: ${pdf.fileName || 'document.pdf'}` };
         }
         if (pdf.url && /^https?:\/\//i.test(pdf.url.trim())) {
           return { src: pdf.url.trim(), isObjectUrl: false, label: `Online URL: ${pdf.url.trim()}` };
@@ -1570,14 +1674,18 @@
         return { src: objUrl, isObjectUrl: true, label: `Generated PDF (${pdf.fileName || 'department-document.pdf'})` };
       }
 
-      function openPdfPreviewModal(pdfId) {
+      async function openPdfPreviewModal(pdfId) {
         const pdf = state.pdfs.find(p => p.id === pdfId);
         if (!pdf) return;
 
         closePdfPreviewModal();
         state.activePreviewPdf = pdf;
 
-        const resolved = resolvePdfBlobOrUrl(pdf);
+        const resolved = await resolvePdfBlobOrUrl(pdf);
+        if (!state.activePreviewPdf || state.activePreviewPdf.id !== pdf.id) {
+          if (resolved.isObjectUrl) URL.revokeObjectURL(resolved.src);
+          return;
+        }
         if (resolved.isObjectUrl) {
           state.activePreviewBlobUrl = resolved.src;
         }
@@ -1601,20 +1709,30 @@
         state.activePreviewPdf = null;
       }
 
-      function downloadPdf(pdfId) {
+      async function downloadPdf(pdfId) {
         const pdf = state.pdfs.find(p => p.id === pdfId);
         if (!pdf) return;
 
         const fileName = (pdf.fileName || `${pdf.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`)
           .replace(/\.pdf$/i, '') + '.pdf';
 
-        if (pdf.localDataUrl) {
+        let uploadedBlob = await getPdfBlobRecord(pdf.id);
+        if (!uploadedBlob && pdf.localDataUrl) {
+          uploadedBlob = dataUrlToBlob(pdf.localDataUrl);
+          if (uploadedBlob) {
+            await savePdfBlobRecord(pdf.id, uploadedBlob);
+          }
+        }
+
+        if (uploadedBlob && uploadedBlob.size > 0) {
+          const url = URL.createObjectURL(uploadedBlob);
           const a = document.createElement('a');
-          a.href = pdf.localDataUrl;
+          a.href = url;
           a.download = fileName;
           document.body.appendChild(a);
           a.click();
           a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
           showToast(`Downloading ${fileName}`, 'success');
           return;
         }
@@ -1739,7 +1857,7 @@
         dom.pdfSubmitBtn.textContent = 'Save Department PDF';
         dom.pdfCancelEditBtn.classList.add('hidden');
         dom.pdfSelectedFileLabel.textContent = '';
-        state.pendingUploadDataUrl = '';
+        state.pendingUploadBlob = null;
         state.pendingUploadFileName = '';
       }
 
@@ -1764,10 +1882,11 @@
         dom.pdfTitleInput.focus();
       }
 
-      function deletePdf(pdfId) {
+      async function deletePdf(pdfId) {
         if (!isAdmin()) return;
         const pdf = state.pdfs.find(p => p.id === pdfId);
         state.pdfs = state.pdfs.filter(p => p.id !== pdfId);
+        await deletePdfBlobRecord(pdfId);
         if (dom.pdfEditId.value === pdfId) {
           resetPdfForm();
         }
@@ -2021,20 +2140,20 @@
       // PDF file upload handler
       dom.pdfFileInput.addEventListener('change', e => {
         const file = e.target.files?.[0];
-        if (!file) return;
+        if (!file) {
+          state.pendingUploadBlob = null;
+          state.pendingUploadFileName = '';
+          dom.pdfSelectedFileLabel.textContent = '';
+          return;
+        }
         state.pendingUploadFileName = file.name;
-        dom.pdfSelectedFileLabel.textContent = `Selected: ${file.name}`;
-
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.pendingUploadDataUrl = typeof reader.result === 'string' ? reader.result : '';
-        };
-        reader.readAsDataURL(file);
+        state.pendingUploadBlob = file.slice(0, file.size, file.type || 'application/pdf');
+        dom.pdfSelectedFileLabel.textContent = `Selected: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
       });
 
       dom.pdfCancelEditBtn.addEventListener('click', resetPdfForm);
 
-      dom.pdfAdminForm.addEventListener('submit', e => {
+      dom.pdfAdminForm.addEventListener('submit', async e => {
         e.preventDefault();
         if (!isAdmin()) return;
 
@@ -2050,6 +2169,12 @@
           .map(t => t.trim())
           .filter(Boolean);
 
+        const selectedFile = dom.pdfFileInput.files?.[0];
+        const uploadBlob = selectedFile
+          ? selectedFile.slice(0, selectedFile.size, selectedFile.type || 'application/pdf')
+          : state.pendingUploadBlob;
+        const uploadFileName = selectedFile ? selectedFile.name : state.pendingUploadFileName;
+
         const editId = dom.pdfEditId.value;
         if (editId) {
           const target = state.pdfs.find(p => p.id === editId);
@@ -2060,22 +2185,28 @@
             target.url = url;
             target.tags = tags;
             target.description = description;
-            if (state.pendingUploadDataUrl) {
-              target.localDataUrl = state.pendingUploadDataUrl;
-              target.fileName = state.pendingUploadFileName || target.fileName;
+            if (uploadBlob && uploadBlob.size > 0) {
+              target.hasUploadedFile = true;
+              target.fileName = uploadFileName || target.fileName;
+              await savePdfBlobRecord(target.id, uploadBlob);
             }
             showToast(`Updated "${title}"`, 'success');
           }
         } else {
           const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'document';
+          const newId = `pdf-${Date.now()}`;
+          const hasFile = Boolean(uploadBlob && uploadBlob.size > 0);
+          if (hasFile) {
+            await savePdfBlobRecord(newId, uploadBlob);
+          }
           state.pdfs.unshift({
-            id: `pdf-${Date.now()}`,
+            id: newId,
             title,
             department,
             version,
             url,
-            localDataUrl: state.pendingUploadDataUrl || '',
-            fileName: state.pendingUploadFileName || `${slug}.pdf`,
+            hasUploadedFile: hasFile,
+            fileName: uploadFileName || `${slug}.pdf`,
             tags,
             description
           });
