@@ -170,6 +170,7 @@
           <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"></div>
 
           <button
+            id="login-submit-btn"
             type="submit"
             class="w-full py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
           >
@@ -1132,7 +1133,10 @@
           if (Array.isArray(row.org_units) && row.org_units.length) state.orgUnits = row.org_units;
           if (Array.isArray(row.pdfs)) state.pdfs = row.pdfs;
           if (Array.isArray(row.member_uploads)) state.memberUploads = row.member_uploads;
-          if (Array.isArray(row.users) && row.users.length) state.users = row.users;
+          if (Array.isArray(row.users) && row.users.length) {
+            const hasAdmin = row.users.some(u => u.role === 'ADMIN');
+            state.users = hasAdmin ? row.users : [...createDefaultData().users, ...row.users];
+          }
           writeLocalFallback({
             orgUnits: state.orgUnits,
             pdfs: state.pdfs,
@@ -1939,7 +1943,8 @@ ${xrefStart}
       // -------------------------------------------------------------------
       // 10. EVENT LISTENERS
       // -------------------------------------------------------------------
-      dom.loginForm.addEventListener('submit', e => {
+      function handleLoginSubmit(e) {
+        if (e) e.preventDefault();
         e.preventDefault();
         const email = dom.loginEmail.value.trim().toLowerCase();
         const password = dom.loginPassword.value;
@@ -1952,7 +1957,18 @@ ${xrefStart}
           return;
         }
         signInUser(matched);
-      });
+      }
+      dom.loginForm.addEventListener('submit', handleLoginSubmit);
+      const loginSubmitBtn = document.getElementById('login-submit-btn');
+      if (loginSubmitBtn) {
+        loginSubmitBtn.addEventListener('click', () => {
+          setTimeout(() => {
+            if (!state.currentUser && dom.loginEmail.value.trim() && dom.loginPassword.value) {
+              handleLoginSubmit();
+            }
+          }, 0);
+        });
+      }
 
       dom.logoutBtn.addEventListener('click', signOutUser);
       dom.navTabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
