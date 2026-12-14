@@ -93,8 +93,8 @@
  const $ = id => document.getElementById(id);
  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const isAdmin = () => profile?.role === 'ADMIN';
- function notify(message, error=false) { const el=$('status'); el.textContent=message; el.classList.remove('hidden'); el.className=`fixed bottom-4 right-4 max-w-sm rounded-xl px-4 py-3 text-sm shadow-xl ${error?'bg-rose-700':'bg-slate-900'} text-white`; setTimeout(()=>el.classList.add('hidden'),4500); }
- function fail(error) { console.error(error); notify(error?.message || 'Something went wrong. Please try again.', true); }
+ function notify(message, error=false) { const el=$('status'); el.textContent=message; el.classList.remove('hidden'); el.className=`fixed bottom-4 right-4 max-w-sm rounded-xl px-4 py-3 text-sm shadow-xl ${error?'bg-rose-700':'bg-slate-900'} text-white`; setTimeout(()=>el.classList.add('hidden'),20000); }
+ function fail(error) { console.error('PORTAL ERROR DETAILS:', error, error?.stack); const detail=[error?.name, error?.message, error?.code, error?.details, error?.hint].filter(Boolean).join(' | '); notify('PORTAL ERROR: '+(detail || String(error)), true); }
  async function requireResult(query) { const {data,error}=await query; if(error) throw error; return data; }
  function showApp(user) { $('login-panel').classList.add('hidden'); $('app-panel').classList.remove('hidden'); $('session-bar').classList.remove('hidden'); $('whoami').textContent=`${profile?.full_name || user.email} • ${isAdmin()?'Administrator':'Member'}`; $('admin-tab').classList.toggle('hidden',!isAdmin()); }
  function showLogin() { $('app-panel').classList.add('hidden'); $('session-bar').classList.add('hidden'); $('login-panel').classList.remove('hidden'); profile=null; }
@@ -106,19 +106,19 @@
   } catch(err) {
    departments=[];
    console.error('Departments could not load:',err);
-   notify('Departments could not load: '+(err.message||'Check database access.'),true);
+   notify('DEPARTMENTS ERROR: '+[err?.name,err?.message,err?.code,err?.details,err?.hint].filter(Boolean).join(' | '),true);
   }
   try {
    documents=await requireResult(db.from('documents').select('*').order('created_at',{ascending:false}));
   } catch(err) {
    documents=[];
    console.error('Documents could not load:',err);
-   notify('Documents could not load: '+(err.message||'Check database access.'),true);
+   notify('DOCUMENTS ERROR: '+[err?.name,err?.message,err?.code,err?.details,err?.hint].filter(Boolean).join(' | '),true);
   }
   renderDepartments(); renderDocuments();
   if(isAdmin()) {
    try { await loadMembers(); }
-   catch(err) { members=[]; console.error('Member list could not load:',err); notify('Member list could not load: '+(err.message||'Check profile access.'),true); }
+   catch(err) { members=[]; console.error('Member list could not load:',err); notify('MEMBERS ERROR: '+[err?.name,err?.message,err?.code,err?.details,err?.hint].filter(Boolean).join(' | '),true); }
    renderAdmin();
   }
  }
