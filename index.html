@@ -31,6 +31,7 @@
     };
   </script>
   <style>
+    /* Lightweight CSS & SVG archway atmosphere with high-contrast legibility */
     .ftz-backdrop {
       position: fixed;
       inset: 0;
@@ -63,9 +64,11 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden relative">
 
+  <!-- Subtle Gate Archway Backdrop -->
   <div class="ftz-backdrop" aria-hidden="true"></div>
   <div class="ftz-arch-pattern" aria-hidden="true"></div>
 
+  <!-- Toast Notifications -->
   <div id="toast-container" class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)] sm:max-w-sm w-full"></div>
 
   <!-- =====================================================================
@@ -74,7 +77,9 @@
   <section id="login-view" class="relative z-10 min-h-screen flex items-center justify-center p-3 sm:p-6 lg:p-8 login-gate-shell">
     <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-white/15">
 
+      <!-- Left Institutional Overview -->
       <div class="lg:col-span-5 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        <!-- Decorative Gate Arch Silhouette -->
         <svg class="absolute -bottom-6 -right-6 w-48 h-32 text-white/10 pointer-events-none" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
           <path d="M18 110 L36 32 L54 110" />
           <path d="M186 110 L204 32 L222 110" />
@@ -83,6 +88,7 @@
         </svg>
 
         <div class="relative z-10">
+          <!-- Crisp Inline IPDC Logo Mark -->
           <div class="flex items-center gap-3 bg-white text-slate-900 rounded-2xl p-2.5 sm:p-3 mb-5 shadow-md">
             <svg class="h-10 sm:h-11 w-10 sm:w-11 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="12" fill="#f0fdf4" />
@@ -105,7 +111,7 @@
             Dire Dawa Free Trade Zone Information Desk
           </h1>
           <p class="mt-2.5 text-blue-100 text-xs sm:text-sm leading-relaxed">
-            View the zone organizational structure, access Admin PDFs, and upload member files across devices.
+            Access our zone organizational structure and search, filter, preview, and download official Department Documents.
           </p>
 
           <div class="mt-6 space-y-3 text-xs sm:text-sm">
@@ -115,20 +121,21 @@
             </div>
             <div class="flex items-start gap-2.5">
               <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">2</span>
-              <p class="text-blue-100"><strong class="text-white">Department Documents:</strong> Preview and download official PDFs published by Admin.</p>
+              <p class="text-blue-100"><strong class="text-white">Department Documents:</strong> Search PDFs by keyword or filter by department, preview, and download.</p>
             </div>
             <div class="flex items-start gap-2.5">
               <span class="mt-0.5 w-5 h-5 rounded-md bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">3</span>
-              <p class="text-blue-100"><strong class="text-white">Member File Uploads:</strong> Signed-in members can upload files to the shared workspace.</p>
+              <p class="text-blue-100"><strong class="text-white">Single Admin &amp; Members:</strong> One admin manages structure &amp; PDFs; members have read-only download access.</p>
             </div>
           </div>
         </div>
 
         <div class="relative z-10 mt-6 pt-4 border-t border-white/15 text-[11px] text-blue-200">
-          Dire Dawa Free Trade Zone Information Desk • Cloud Sync Ready
+          Dire Dawa Free Trade Zone Information Desk • Fast &amp; Responsive
         </div>
       </div>
 
+      <!-- Right Sign-In Form (Assigned Credentials Only) -->
       <div class="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-center bg-white">
         <div class="mb-6">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -170,7 +177,6 @@
           <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"></div>
 
           <button
-            id="login-submit-btn"
             type="submit"
             class="w-full py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
           >
@@ -190,9 +196,12 @@
   ====================================================================== -->
   <div id="dashboard-view" class="hidden relative z-10 flex-1 flex flex-col">
 
+    <!-- Sticky Header -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-2xs">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between min-h-16 py-2 gap-2 sm:gap-3">
+
+          <!-- IPDC Badge + Title -->
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl bg-emerald-50 border border-emerald-200 shrink-0">
               <svg class="h-6 w-6 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -207,18 +216,19 @@
                 Dire Dawa Free Trade Zone Information Desk
               </span>
               <span class="hidden sm:block text-[11px] text-slate-500 truncate">
-                Organizational Structure, Department PDFs &amp; Member Uploads
+                Organizational Structure &amp; Department Documents
               </span>
             </div>
           </div>
 
+          <!-- Session Info & Logout -->
           <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <div class="hidden md:flex flex-col items-end">
               <span id="header-user-name" class="text-xs font-bold text-slate-800">User</span>
               <span id="header-user-email" class="text-[11px] text-slate-500">Email</span>
             </div>
             <span id="header-role-pill" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 whitespace-nowrap">
-              Member
+              Read-Only Member
             </span>
             <button
               type="button"
@@ -230,6 +240,7 @@
           </div>
         </div>
 
+        <!-- Navigation Tabs -->
         <div class="flex items-center gap-1.5 overflow-x-auto py-2 border-t border-slate-100">
           <button
             type="button"
@@ -247,13 +258,6 @@
           </button>
           <button
             type="button"
-            data-tab="uploads"
-            class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer"
-          >
-            Member Uploads
-          </button>
-          <button
-            type="button"
             id="admin-tab-btn"
             data-tab="admin"
             class="nav-tab-btn hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer"
@@ -264,10 +268,11 @@
       </div>
     </header>
 
+    <!-- Main Workspace -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-7">
 
       <!-- KPI Summary Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5 sm:mb-6">
         <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Zone Units &amp; Depts</p>
@@ -278,7 +283,7 @@
 
         <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Admin PDFs</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Department PDFs</p>
             <p id="kpi-total-pdfs" class="mt-0.5 text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
           </div>
           <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xs font-extrabold">PDF</span>
@@ -286,18 +291,10 @@
 
         <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Member Uploads</p>
-            <p id="kpi-total-uploads" class="mt-0.5 text-xl sm:text-2xl font-extrabold text-slate-900">0</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Access Level</p>
+            <p id="kpi-access-mode" class="mt-0.5 text-base sm:text-lg font-extrabold text-slate-900">Read-Only</p>
           </div>
-          <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xs font-extrabold">UP</span>
-        </div>
-
-        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center justify-between">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sync Mode</p>
-            <p id="kpi-access-mode" class="mt-0.5 text-base sm:text-lg font-extrabold text-slate-900">Member</p>
-          </div>
-          <span id="kpi-storage-badge" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Local Only</span>
+          <span id="kpi-storage-badge" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold">Saved</span>
         </div>
       </div>
 
@@ -318,6 +315,7 @@
             </p>
           </div>
 
+          <!-- Admin-Only Add Department Button -->
           <div id="org-admin-actions" class="hidden flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
@@ -329,11 +327,13 @@
           </div>
         </div>
 
+        <!-- Two-Column Organizational Tree -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
           <div id="org-col-left" class="space-y-4"></div>
           <div id="org-col-right" class="space-y-4"></div>
         </div>
 
+        <!-- Directory Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
           <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
             <h2 class="text-sm sm:text-base font-bold text-slate-900">Department &amp; Unit Directory</h2>
@@ -357,7 +357,7 @@
       </section>
 
       <!-- ===================================================================
-           TAB 2: DEPARTMENT DOCUMENTS (ADMIN PDFS FOR MEMBERS)
+           TAB 2: DEPARTMENT DOCUMENTS (PDF LIBRARY)
       ==================================================================== -->
       <section id="tab-pdfs" class="tab-panel hidden space-y-5">
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
@@ -365,7 +365,7 @@
             <div>
               <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900">Department Documents</h1>
               <p class="mt-0.5 text-xs sm:text-sm text-slate-500">
-                Search by keyword or filter by department to preview and download PDFs uploaded by Admin.
+                Search by keyword or filter by department to preview and download official PDFs.
               </p>
             </div>
             <span id="pdf-results-count" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full self-start sm:self-auto">
@@ -373,6 +373,7 @@
             </span>
           </div>
 
+          <!-- Search Bar + Filter by Department Dropdown -->
           <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div class="md:col-span-7 relative">
               <label for="pdf-search-input" class="sr-only">Search PDF documents</label>
@@ -405,11 +406,14 @@
             </div>
           </div>
 
+          <!-- Department Filter Chips -->
           <div id="pdf-dept-chips" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
 
+        <!-- PDF Cards Grid -->
         <div id="pdf-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
+        <!-- Empty State -->
         <div id="pdf-empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-10 text-center">
           <p class="text-sm sm:text-base font-bold text-slate-800">No matching Department Documents found</p>
           <p class="mt-1 text-xs sm:text-sm text-slate-500">Try clearing your search text or selecting another department.</p>
@@ -424,80 +428,7 @@
       </section>
 
       <!-- ===================================================================
-           TAB 3: MEMBER UPLOADS (ANY SIGNED-IN USER CAN UPLOAD FILES)
-      ==================================================================== -->
-      <section id="tab-uploads" class="tab-panel hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          <div class="lg:col-span-5 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-            <div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Shared Submission Box
-              </span>
-              <h1 class="mt-1.5 text-lg sm:text-xl font-extrabold text-slate-900">Upload a File</h1>
-              <p class="mt-0.5 text-xs sm:text-sm text-slate-500">
-                Submit reports, forms, or documents to the shared team storage.
-              </p>
-            </div>
-
-            <form id="member-upload-form" class="space-y-3.5">
-              <div>
-                <label for="member-upload-title" class="block text-xs font-semibold text-slate-700 mb-1">File Title / Note *</label>
-                <input
-                  id="member-upload-title"
-                  type="text"
-                  required
-                  placeholder="e.g., Weekly Warehouse Tally"
-                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600"
-                />
-              </div>
-
-              <div>
-                <label for="member-upload-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department / Unit *</label>
-                <select
-                  id="member-upload-dept"
-                  required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-600"
-                ></select>
-              </div>
-
-              <div>
-                <label for="member-upload-file" class="block text-xs font-semibold text-slate-700 mb-1">Choose File *</label>
-                <input
-                  id="member-upload-file"
-                  type="file"
-                  required
-                  class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer"
-                />
-              </div>
-
-              <button
-                type="submit"
-                id="member-upload-submit"
-                class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition cursor-pointer"
-              >
-                Upload File
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-7 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900">Uploaded Member Files</h2>
-                <p class="text-xs text-slate-500">Files submitted by members appear here across connected devices.</p>
-              </div>
-              <span id="member-uploads-count" class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
-                0 files
-              </span>
-            </div>
-
-            <div id="member-uploads-list" class="space-y-2.5"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           TAB 4: ADMIN CONSOLE (ADMIN ONLY)
+           TAB 3: ADMIN CONSOLE (ADMIN ONLY)
       ==================================================================== -->
       <section id="tab-admin" class="tab-panel hidden space-y-5">
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -507,7 +438,7 @@
             </span>
             <h1 class="mt-1.5 text-lg sm:text-2xl font-extrabold text-slate-900">Admin Console</h1>
             <p class="mt-0.5 text-xs sm:text-sm text-slate-500">
-              Manage the organizational structure, publish PDFs for members, and maintain read-only member accounts.
+              Manage the organizational structure, publish or edit department PDFs, and maintain read-only member accounts.
             </p>
           </div>
           <button
@@ -520,7 +451,10 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
+
+          <!-- Left Column: Structure Tree Manager + Member Accounts -->
           <div class="space-y-5">
+            <!-- Structure Manager -->
             <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -538,10 +472,11 @@
               <div id="admin-org-tree-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
             </div>
 
+            <!-- Read-Only Member Accounts -->
             <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
               <div>
-                <h2 class="text-base font-bold text-slate-900">Member Accounts</h2>
-                <p class="text-xs text-slate-500">Members can view the hierarchy, download Admin PDFs, and upload files.</p>
+                <h2 class="text-base font-bold text-slate-900">Read-Only Member Accounts</h2>
+                <p class="text-xs text-slate-500">Members can view the hierarchy and preview/download PDFs only.</p>
               </div>
 
               <form id="add-member-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -580,11 +515,12 @@
             </div>
           </div>
 
+          <!-- Right Column: Add / Edit Department PDF -->
           <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h2 id="pdf-form-heading" class="text-base font-bold text-slate-900">Publish Department PDF</h2>
-                <p class="text-xs text-slate-500">Upload a PDF file to cloud storage or link an online PDF for members.</p>
+                <p class="text-xs text-slate-500">Provide an online PDF link or select a local PDF file for preview &amp; download.</p>
               </div>
               <button
                 type="button"
@@ -630,7 +566,7 @@
               </div>
 
               <div>
-                <label for="pdf-url-input" class="block text-xs font-semibold text-slate-700 mb-1">Online PDF URL (optional if uploading PDF file)</label>
+                <label for="pdf-url-input" class="block text-xs font-semibold text-slate-700 mb-1">Online PDF URL (or leave blank if uploading file)</label>
                 <input
                   id="pdf-url-input"
                   type="url"
@@ -640,7 +576,7 @@
               </div>
 
               <div>
-                <label for="pdf-file-input" class="block text-xs font-semibold text-slate-700 mb-1">Upload PDF File for All Members</label>
+                <label for="pdf-file-input" class="block text-xs font-semibold text-slate-700 mb-1">Upload Local PDF File (Session Preview &amp; Download)</label>
                 <input
                   id="pdf-file-input"
                   type="file"
@@ -680,6 +616,7 @@
               </button>
             </form>
 
+            <!-- Existing PDFs Quick List -->
             <div class="pt-3 border-t border-slate-100 space-y-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Published Documents</h3>
               <div id="admin-pdf-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
@@ -826,25 +763,98 @@
       'use strict';
 
       // -------------------------------------------------------------------
-      // 0. SUPABASE CONNECTION CONFIG (PASTE YOUR URL & KEY HERE)
+      // 1. SAFE STORAGE WRAPPER (localStorage + IndexedDB for PDF binaries + in-memory fallback)
       // -------------------------------------------------------------------
-      const SUPABASE_CONFIG = {
-        url: 'https://pytbwadxszytbqrviir.supabase.co',
-        anonKey: 'sb_publishable_ApN5EOInTz0fDahXTZoisw_hExJDClt'
-      };
-
-      function isCloudEnabled() {
-        return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);
-      }
-
-      // -------------------------------------------------------------------
-      // 1. SAFE LOCAL STORAGE FALLBACK
-      // -------------------------------------------------------------------
-      const STORAGE_KEY = 'dd_ftz_info_desk_v2';
+      const STORAGE_KEY = 'dd_ftz_info_desk_v1';
+      const PDF_DB_NAME = 'dd_ftz_pdf_files_v1';
+      const PDF_STORE_NAME = 'pdf_blobs';
       let memoryFallback = null;
       let storagePersistent = true;
+      const inMemoryPdfBlobs = new Map();
 
-      function readLocalFallback() {
+      function openPdfDatabase() {
+        return new Promise((resolve, reject) => {
+          if (typeof window === 'undefined' || !window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = window.indexedDB.open(PDF_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(PDF_STORE_NAME)) {
+              db.createObjectStore(PDF_STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function savePdfBlobRecord(pdfId, blob) {
+        inMemoryPdfBlobs.set(pdfId, blob);
+        try {
+          const db = await openPdfDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+            tx.objectStore(PDF_STORE_NAME).put(blob, pdfId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Keep inMemoryPdfBlobs as fallback
+        }
+      }
+
+      async function getPdfBlobRecord(pdfId) {
+        if (inMemoryPdfBlobs.has(pdfId)) {
+          return inMemoryPdfBlobs.get(pdfId);
+        }
+        try {
+          const db = await openPdfDatabase();
+          const blob = await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readonly');
+            const req = tx.objectStore(PDF_STORE_NAME).get(pdfId);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (blob) {
+            inMemoryPdfBlobs.set(pdfId, blob);
+          }
+          return blob;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function deletePdfBlobRecord(pdfId) {
+        inMemoryPdfBlobs.delete(pdfId);
+        try {
+          const db = await openPdfDatabase();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+            tx.objectStore(PDF_STORE_NAME).delete(pdfId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = String(dataUrl).split(',');
+        if (parts.length < 2) return null;
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+        const binary = atob(parts[1]);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new Blob([bytes], { type: mime });
+      }
+
+      function readStorage() {
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
           return raw ? JSON.parse(raw) : null;
@@ -854,7 +864,7 @@
         }
       }
 
-      function writeLocalFallback(payload) {
+      function writeStorage(payload) {
         memoryFallback = payload;
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -865,10 +875,11 @@
       }
 
       // -------------------------------------------------------------------
-      // 2. DEFAULT ORGANIZATIONAL STRUCTURE, PDFS & ACCOUNTS
+      // 2. DEFAULT ORGANIZATIONAL STRUCTURE & DOCUMENTS
       // -------------------------------------------------------------------
       function createDefaultData() {
         const orgUnits = [
+          // Top of All: General Manager
           {
             id: 'general-manager',
             title: 'General Manager',
@@ -877,6 +888,8 @@
             lead: 'Zone General Manager',
             description: 'Executive head of Dire Dawa Free Trade Zone overseeing overall zone operations and administration.'
           },
+
+          // Left Column under General Manager: Operations Manager, ZLD, and Other Departments
           {
             id: 'ops-mgr',
             title: 'Operations Manager',
@@ -989,6 +1002,8 @@
             lead: 'Facility Unit',
             description: 'Zone facilities, common spaces, and operational facility services.'
           },
+
+          // Right Column: Engineering & Maintenance + Resource Management and Deputy Manager
           {
             id: 'eng-maint',
             title: 'Engineering & Maintenance',
@@ -1049,10 +1064,68 @@
             fileName: 'oss-investor-checklist.pdf',
             tags: ['OSS', 'licensing', 'investors', 'permits'],
             description: 'Step-by-step checklist for investors registering and operating inside Dire Dawa Free Trade Zone.'
+          },
+          {
+            id: 'pdf-2',
+            title: 'Warehouse Storage & Cargo Handling SOP',
+            department: 'Warehouse Management',
+            version: 'v1.4 • 2026',
+            url: '',
+            fileName: 'warehouse-cargo-sop.pdf',
+            tags: ['warehouse', 'cargo', 'inventory', 'SOP'],
+            description: 'Standard operating procedures for receiving, tallying, and dispatching goods in zone warehouses.'
+          },
+          {
+            id: 'pdf-3',
+            title: 'Fire Safety & Emergency Evacuation Protocol',
+            department: 'Fire & Emergency',
+            version: 'v3.0 • 2026',
+            url: '',
+            fileName: 'fire-emergency-protocol.pdf',
+            tags: ['fire', 'emergency', 'evacuation', 'safety'],
+            description: 'Emergency alarm response, assembly points, and fire safety inspection guidelines.'
+          },
+          {
+            id: 'pdf-4',
+            title: 'Gate Access, Security & Surveillance Rules',
+            department: 'Security',
+            version: 'v1.8 • 2026',
+            url: '',
+            fileName: 'gate-security-surveillance.pdf',
+            tags: ['security', 'gate', 'surveillance', 'access'],
+            description: 'Entry rules for vehicles, visitors, contractors, and CCTV monitoring protocols.'
+          },
+          {
+            id: 'pdf-5',
+            title: 'Zero Liquid Discharge (ZLD) Operating Standards',
+            department: 'ZLD (Zero Liquid Discharge)',
+            version: 'v2.0 • 2026',
+            url: '',
+            fileName: 'zld-operating-standards.pdf',
+            tags: ['ZLD', 'water', 'environment', 'treatment'],
+            description: 'Technical guidelines for wastewater recovery, discharge limits, and environmental monitoring.'
+          },
+          {
+            id: 'pdf-6',
+            title: 'Infrastructure & Preventive Maintenance Schedule',
+            department: 'Engineering & Maintenance',
+            version: 'v1.5 • 2026',
+            url: '',
+            fileName: 'engineering-maintenance-schedule.pdf',
+            tags: ['engineering', 'maintenance', 'utilities', 'power'],
+            description: 'Routine inspection and maintenance calendar for zone utilities, roads, and facilities.'
+          },
+          {
+            id: 'pdf-7',
+            title: 'Procurement & Finance Requisition Guide',
+            department: 'Procurement',
+            version: 'v1.2 • 2026',
+            url: '',
+            fileName: 'procurement-finance-guide.pdf',
+            tags: ['procurement', 'finance', 'HR', 'requisition'],
+            description: 'Approval workflow for purchase requests, vendor documentation, and finance clearance.'
           }
         ];
-
-        const memberUploads = [];
 
         const users = [
           {
@@ -1071,122 +1144,38 @@
           }
         ];
 
-        return { orgUnits, pdfs, memberUploads, users };
+        return { orgUnits, pdfs, users };
       }
 
       // -------------------------------------------------------------------
-      // 3. APPLICATION STATE & SUPABASE REST / STORAGE HELPERS
+      // 3. APPLICATION STATE
       // -------------------------------------------------------------------
       const seed = createDefaultData();
-      const loadedLocal = readLocalFallback();
+      const loaded = readStorage();
 
       const state = {
-        orgUnits: Array.isArray(loadedLocal?.orgUnits) && loadedLocal.orgUnits.length ? loadedLocal.orgUnits : seed.orgUnits,
-        pdfs: Array.isArray(loadedLocal?.pdfs) ? loadedLocal.pdfs : seed.pdfs,
-        memberUploads: Array.isArray(loadedLocal?.memberUploads) ? loadedLocal.memberUploads : seed.memberUploads,
-        users: Array.isArray(loadedLocal?.users) && loadedLocal.users.length ? loadedLocal.users : seed.users,
+        orgUnits: Array.isArray(loaded?.orgUnits) && loaded.orgUnits.length ? loaded.orgUnits : seed.orgUnits,
+        pdfs: Array.isArray(loaded?.pdfs) && loaded.pdfs.length ? loaded.pdfs : seed.pdfs,
+        users: Array.isArray(loaded?.users) && loaded.users.length ? loaded.users : seed.users,
         currentUser: null,
         activeTab: 'org',
         searchQuery: '',
         selectedDepartment: 'ALL',
-        pendingPdfFile: null,
+        pendingUploadBlob: null,
+        pendingUploadFileName: '',
         activePreviewPdf: null,
         activePreviewBlobUrl: null
       };
 
-      function supabaseHeaders(extra = {}) {
-        return {
-          apikey: SUPABASE_CONFIG.anonKey,
-          Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
-          ...extra
-        };
-      }
-
-      async function uploadFileToBucket(bucket, file, folderPrefix = 'files') {
-        if (!isCloudEnabled() || !file) return null;
-        const safeName = `${folderPrefix}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-        const endpoint = `${SUPABASE_CONFIG.url.replace(/\/$/, '')}/storage/v1/object/${bucket}/${safeName}`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: supabaseHeaders({
-            'Content-Type': file.type || 'application/octet-stream',
-            'x-upsert': 'true'
-          }),
-          body: file
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(errText || `Upload failed (${res.status})`);
-        }
-        const publicUrl = `${SUPABASE_CONFIG.url.replace(/\/$/, '')}/storage/v1/object/public/${bucket}/${safeName}`;
-        return { publicUrl, path: safeName };
-      }
-
-      async function pullCloudState() {
-        if (!isCloudEnabled()) return;
-        const endpoint = `${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/desk_state?id=eq.main&select=org_units,pdfs,member_uploads,users`;
-        const res = await fetch(endpoint, { headers: supabaseHeaders() });
-        if (!res.ok) return;
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length > 0) {
-          const row = rows[0];
-          if (Array.isArray(row.org_units) && row.org_units.length) state.orgUnits = row.org_units;
-          if (Array.isArray(row.pdfs)) state.pdfs = row.pdfs;
-          if (Array.isArray(row.member_uploads)) state.memberUploads = row.member_uploads;
-          if (Array.isArray(row.users) && row.users.length) {
-            const hasAdmin = row.users.some(u => u.role === 'ADMIN');
-            state.users = hasAdmin ? row.users : [...createDefaultData().users, ...row.users];
-          }
-          writeLocalFallback({
-            orgUnits: state.orgUnits,
-            pdfs: state.pdfs,
-            memberUploads: state.memberUploads,
-            users: state.users
-          });
-          renderAll();
-        } else {
-          await pushCloudState();
-        }
-      }
-
-      async function pushCloudState() {
-        if (!isCloudEnabled()) return;
-        const endpoint = `${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/desk_state?on_conflict=id`;
-        const payload = [{
-          id: 'main',
-          org_units: state.orgUnits,
-          pdfs: state.pdfs.map(({ localDataUrl, ...rest }) => rest),
-          member_uploads: state.memberUploads,
-          users: state.users,
-          updated_at: new Date().toISOString()
-        }];
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: supabaseHeaders({
-            'Content-Type': 'application/json',
-            Prefer: 'resolution=merge-duplicates,return=minimal'
-          }),
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          throw new Error(`Cloud sync failed (${res.status})`);
-        }
-      }
-
       function persistState() {
+        // Store binary PDF files in IndexedDB and keep lightweight metadata in localStorage
         const safePdfs = state.pdfs.map(({ localDataUrl, ...rest }) => rest);
-        writeLocalFallback({
+        writeStorage({
           orgUnits: state.orgUnits,
           pdfs: safePdfs,
-          memberUploads: state.memberUploads,
           users: state.users
         });
         updateStorageIndicator();
-        if (isCloudEnabled()) {
-          pushCloudState().catch(() => {
-            showToast('Saved locally; check Supabase table or key if cloud sync failed.', 'info');
-          });
-        }
       }
 
       function isAdmin() {
@@ -1215,6 +1204,7 @@
         loginError: document.getElementById('login-error'),
 
         logoutBtn: document.getElementById('logout-btn'),
+
         headerUserName: document.getElementById('header-user-name'),
         headerUserEmail: document.getElementById('header-user-email'),
         headerRolePill: document.getElementById('header-role-pill'),
@@ -1223,13 +1213,11 @@
         tabPanels: {
           org: document.getElementById('tab-org'),
           pdfs: document.getElementById('tab-pdfs'),
-          uploads: document.getElementById('tab-uploads'),
           admin: document.getElementById('tab-admin')
         },
 
         kpiTotalUnits: document.getElementById('kpi-total-units'),
         kpiTotalPdfs: document.getElementById('kpi-total-pdfs'),
-        kpiTotalUploads: document.getElementById('kpi-total-uploads'),
         kpiAccessMode: document.getElementById('kpi-access-mode'),
         kpiStorageBadge: document.getElementById('kpi-storage-badge'),
 
@@ -1247,14 +1235,6 @@
         pdfResultsCount: document.getElementById('pdf-results-count'),
         pdfCardsGrid: document.getElementById('pdf-cards-grid'),
         pdfEmptyState: document.getElementById('pdf-empty-state'),
-
-        memberUploadForm: document.getElementById('member-upload-form'),
-        memberUploadTitle: document.getElementById('member-upload-title'),
-        memberUploadDept: document.getElementById('member-upload-dept'),
-        memberUploadFile: document.getElementById('member-upload-file'),
-        memberUploadSubmit: document.getElementById('member-upload-submit'),
-        memberUploadsCount: document.getElementById('member-uploads-count'),
-        memberUploadsList: document.getElementById('member-uploads-list'),
 
         adminResetDefaultsBtn: document.getElementById('admin-reset-defaults-btn'),
         adminAddUnitBtn: document.getElementById('admin-add-unit-btn'),
@@ -1305,7 +1285,7 @@
       };
 
       // -------------------------------------------------------------------
-      // 5. TOASTS & SYNC INDICATOR
+      // 5. TOAST NOTIFICATIONS & STORAGE STATUS
       // -------------------------------------------------------------------
       function showToast(message, type = 'info') {
         const styles = {
@@ -1326,17 +1306,11 @@
 
       function updateStorageIndicator() {
         if (!dom.kpiStorageBadge) return;
-        if (isCloudEnabled()) {
-          dom.kpiStorageBadge.textContent = 'Supabase Cloud';
-          dom.kpiStorageBadge.className = 'px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold';
-        } else {
-          dom.kpiStorageBadge.textContent = storagePersistent ? 'Local Only' : 'Session Memory';
-          dom.kpiStorageBadge.className = 'px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-semibold';
-        }
+        dom.kpiStorageBadge.textContent = storagePersistent ? 'Local Storage' : 'Session Memory';
       }
 
       // -------------------------------------------------------------------
-      // 6. AUTHENTICATION & TABS
+      // 6. AUTHENTICATION & ROLE ENFORCEMENT
       // -------------------------------------------------------------------
       function signInUser(user) {
         state.currentUser = user;
@@ -1348,20 +1322,17 @@
         const adminMode = isAdmin();
         dom.headerUserName.textContent = user.name;
         dom.headerUserEmail.textContent = user.email;
-        dom.headerRolePill.textContent = adminMode ? 'Admin' : 'Member';
+        dom.headerRolePill.textContent = adminMode ? 'Admin' : 'Read-Only Member';
         dom.headerRolePill.className = adminMode
           ? 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap'
           : 'px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200 whitespace-nowrap';
 
         dom.adminTabBtn.classList.toggle('hidden', !adminMode);
         dom.orgAdminActions.classList.toggle('hidden', !adminMode);
-        dom.kpiAccessMode.textContent = adminMode ? 'Admin' : 'Member';
+        dom.kpiAccessMode.textContent = adminMode ? 'Admin (Full)' : 'Read-Only';
 
         switchTab('org');
         renderAll();
-        if (isCloudEnabled()) {
-          pullCloudState().catch(() => {});
-        }
         showToast(`Signed in as ${user.name}`, 'success');
       }
 
@@ -1378,7 +1349,9 @@
       }
 
       function switchTab(tabName) {
-        if (tabName === 'admin' && !isAdmin()) tabName = 'org';
+        if (tabName === 'admin' && !isAdmin()) {
+          tabName = 'org';
+        }
         state.activeTab = tabName;
 
         dom.navTabBtns.forEach(btn => {
@@ -1394,7 +1367,7 @@
       }
 
       // -------------------------------------------------------------------
-      // 7. ORGANIZATIONAL HIERARCHY
+      // 7. ORGANIZATIONAL HIERARCHY HELPERS & RENDERING
       // -------------------------------------------------------------------
       function getDescendants(unitId) {
         const result = [];
@@ -1519,7 +1492,7 @@
       }
 
       // -------------------------------------------------------------------
-      // 8. ADMIN PDFS & MEMBER UPLOADS
+      // 8. DEPARTMENT DOCUMENTS (SEARCH, FILTER BY DEPT, PREVIEW, DOWNLOAD)
       // -------------------------------------------------------------------
       function getDepartmentOptions() {
         const fromOrg = state.orgUnits.map(u => u.title);
@@ -1530,12 +1503,14 @@
       function syncDepartmentSelectors() {
         const depts = getDepartmentOptions();
 
+        // Filter dropdown on Department Documents tab
         const currentFilter = state.selectedDepartment;
         dom.pdfDeptFilter.innerHTML = `<option value="ALL">All Departments &amp; Units</option>` +
           depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
         dom.pdfDeptFilter.value = depts.includes(currentFilter) || currentFilter === 'ALL' ? currentFilter : 'ALL';
         state.selectedDepartment = dom.pdfDeptFilter.value;
 
+        // Chips bar
         const chipBase = 'px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer border';
         const allActive = state.selectedDepartment === 'ALL';
         const allChip = `<button type="button" data-chip-dept="ALL" class="${chipBase} ${allActive ? 'bg-brand-700 text-white border-brand-700' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">All (${state.pdfs.length})</button>`;
@@ -1548,22 +1523,23 @@
 
         dom.pdfDeptChips.innerHTML = allChip + deptChips;
 
+        // Admin PDF form Department select
         const prevPdfDept = dom.pdfDeptSelect.value;
         dom.pdfDeptSelect.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
-        if (prevPdfDept && depts.includes(prevPdfDept)) dom.pdfDeptSelect.value = prevPdfDept;
-
-        const prevMemberDept = dom.memberUploadDept.value;
-        dom.memberUploadDept.innerHTML = depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
-        if (prevMemberDept && depts.includes(prevMemberDept)) dom.memberUploadDept.value = prevMemberDept;
+        if (prevPdfDept && depts.includes(prevPdfDept)) {
+          dom.pdfDeptSelect.value = prevPdfDept;
+        }
       }
 
       function getFilteredPdfs() {
         const q = state.searchQuery.trim().toLowerCase();
         const dept = state.selectedDepartment;
+
         return state.pdfs.filter(pdf => {
           const matchesDept = dept === 'ALL' || pdf.department === dept;
           if (!matchesDept) return false;
           if (!q) return true;
+
           const haystack = [
             pdf.title,
             pdf.department,
@@ -1572,6 +1548,7 @@
             pdf.version,
             ...(Array.isArray(pdf.tags) ? pdf.tags : [])
           ].join(' ').toLowerCase();
+
           return haystack.includes(q);
         });
       }
@@ -1602,58 +1579,45 @@
                   </span>
                   <span class="text-[11px] font-medium text-slate-400 shrink-0">${escapeHtml(pdf.version || 'PDF')}</span>
                 </div>
-                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(pdf.title)}</h3>
-                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(pdf.description)}</p>
+
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                  ${escapeHtml(pdf.title)}
+                </h3>
+
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                  ${escapeHtml(pdf.description)}
+                </p>
+
                 ${tagsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${tagsHtml}</div>` : ''}
               </div>
+
               <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
-                <button type="button" data-preview-pdf="${escapeHtml(pdf.id)}" class="flex-1 py-2 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer">Preview</button>
-                <button type="button" data-download-pdf="${escapeHtml(pdf.id)}" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">Download</button>
+                <button
+                  type="button"
+                  data-preview-pdf="${escapeHtml(pdf.id)}"
+                  class="flex-1 py-2 px-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Preview
+                </button>
+                <button
+                  type="button"
+                  data-download-pdf="${escapeHtml(pdf.id)}"
+                  class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Download
+                </button>
               </div>
             </article>
           `;
         }).join('');
       }
 
-      function renderMemberUploads() {
-        dom.memberUploadsCount.textContent = `${state.memberUploads.length} ${state.memberUploads.length === 1 ? 'file' : 'files'}`;
-        if (!state.memberUploads.length) {
-          dom.memberUploadsList.innerHTML = `<div class="p-6 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500">No member files uploaded yet.</div>`;
-          return;
-        }
-
-        dom.memberUploadsList.innerHTML = state.memberUploads.map(item => {
-          const canDelete = isAdmin() || (state.currentUser && item.uploadedByEmail === state.currentUser.email);
-          return `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-slate-900 text-xs sm:text-sm">${escapeHtml(item.title)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700">${escapeHtml(item.department)}</span>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-0.5 truncate">
-                  File: ${escapeHtml(item.fileName)} • By ${escapeHtml(item.uploadedByName || item.uploadedByEmail)} • ${escapeHtml(item.uploadedAt || '')}
-                </p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                ${item.url
-                  ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Open File</a>`
-                  : `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-600 text-[11px] font-semibold">Connect Supabase for link</span>`
-                }
-                ${canDelete
-                  ? `<button type="button" data-del-upload="${escapeHtml(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">Delete</button>`
-                  : ''
-                }
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
+      // Generate a valid minimal PDF blob when no external URL or uploaded file is set
       function buildSamplePdfBlob(pdf) {
-        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\]/g, ' ');
-        const cleanDept = String(pdf.department || 'General').replace(/[()\]/g, ' ');
-        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\]/g, ' ');
+        const cleanTitle = String(pdf.title || 'Department Document').replace(/[()\\]/g, ' ');
+        const cleanDept = String(pdf.department || 'General').replace(/[()\\]/g, ' ');
+        const cleanDesc = String(pdf.description || 'Official department file.').slice(0, 85).replace(/[()\\]/g, ' ');
+
         const streamContent = `BT /F1 15 Tf 48 720 Td (Dire Dawa Free Trade Zone Information Desk) Tj /F1 12 Tf 0 -28 Td (Document: ${cleanTitle}) Tj /F1 11 Tf 0 -22 Td (Department: ${cleanDept}) Tj /F1 10 Tf 0 -24 Td (Summary: ${cleanDesc}) Tj ET`;
         const objects = [
           '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
@@ -1664,49 +1628,58 @@ ${streamContent}
 endstream endobj`,
           '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj'
         ];
-        let pdfStr = '%PDF-1.4
-';
+
+        let pdfStr = '%PDF-1.4\n';
         const offsets = [0];
         objects.forEach(obj => {
           offsets.push(pdfStr.length);
-          pdfStr += obj + '
-';
+          pdfStr += obj + '\n';
         });
         const xrefStart = pdfStr.length;
-        pdfStr += `xref
-0 ${objects.length + 1}
-0000000000 65535 f 
-`;
+        pdfStr += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
         for (let i = 1; i <= objects.length; i++) {
-          pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n 
-';
+          pdfStr += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
         }
-        pdfStr += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>
-startxref
-${xrefStart}
-%%EOF`;
+        pdfStr += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
         return new Blob([pdfStr], { type: 'application/pdf' });
       }
 
-      function resolvePdfBlobOrUrl(pdf) {
-        if (pdf.url && /^https?:\/\//i.test(pdf.url.trim())) {
-          return { src: pdf.url.trim(), isObjectUrl: false, label: `Cloud / Online PDF: ${pdf.url.trim()}` };
+      async function resolvePdfBlobOrUrl(pdf) {
+        let uploadedBlob = await getPdfBlobRecord(pdf.id);
+        if (!uploadedBlob && pdf.localDataUrl) {
+          uploadedBlob = dataUrlToBlob(pdf.localDataUrl);
+          if (uploadedBlob) {
+            await savePdfBlobRecord(pdf.id, uploadedBlob);
+          }
         }
-        if (pdf.localDataUrl) {
-          return { src: pdf.localDataUrl, isObjectUrl: false, label: `Local file: ${pdf.fileName || 'document.pdf'}` };
+        if (uploadedBlob && uploadedBlob.size > 0) {
+          const objUrl = URL.createObjectURL(uploadedBlob);
+          return { src: objUrl, isObjectUrl: true, label: `Uploaded file: ${pdf.fileName || 'document.pdf'}` };
+        }
+        if (pdf.url && /^https?:\/\//i.test(pdf.url.trim())) {
+          return { src: pdf.url.trim(), isObjectUrl: false, label: `Online URL: ${pdf.url.trim()}` };
         }
         const blob = buildSamplePdfBlob(pdf);
         const objUrl = URL.createObjectURL(blob);
         return { src: objUrl, isObjectUrl: true, label: `Generated PDF (${pdf.fileName || 'department-document.pdf'})` };
       }
 
-      function openPdfPreviewModal(pdfId) {
+      async function openPdfPreviewModal(pdfId) {
         const pdf = state.pdfs.find(p => p.id === pdfId);
         if (!pdf) return;
+
         closePdfPreviewModal();
         state.activePreviewPdf = pdf;
-        const resolved = resolvePdfBlobOrUrl(pdf);
-        if (resolved.isObjectUrl) state.activePreviewBlobUrl = resolved.src;
+
+        const resolved = await resolvePdfBlobOrUrl(pdf);
+        if (!state.activePreviewPdf || state.activePreviewPdf.id !== pdf.id) {
+          if (resolved.isObjectUrl) URL.revokeObjectURL(resolved.src);
+          return;
+        }
+        if (resolved.isObjectUrl) {
+          state.activePreviewBlobUrl = resolved.src;
+        }
 
         dom.previewPdfDept.textContent = pdf.department;
         dom.previewPdfTitle.textContent = pdf.title;
@@ -1727,26 +1700,34 @@ ${xrefStart}
         state.activePreviewPdf = null;
       }
 
-      function downloadPdf(pdfId) {
+      async function downloadPdf(pdfId) {
         const pdf = state.pdfs.find(p => p.id === pdfId);
         if (!pdf) return;
-        const fileName = (pdf.fileName || `${pdf.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`).replace(/\.pdf$/i, '') + '.pdf';
 
-        if (pdf.url && /^https?:\/\//i.test(pdf.url.trim())) {
-          window.open(pdf.url.trim(), '_blank', 'noopener,noreferrer');
-          showToast(`Opening ${fileName}`, 'success');
-          return;
+        const fileName = (pdf.fileName || `${pdf.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`)
+          .replace(/\.pdf$/i, '') + '.pdf';
+
+        let uploadedBlob = await getPdfBlobRecord(pdf.id);
+        if (!uploadedBlob && pdf.localDataUrl) {
+          uploadedBlob = dataUrlToBlob(pdf.localDataUrl);
+          if (uploadedBlob) {
+            await savePdfBlobRecord(pdf.id, uploadedBlob);
+          }
         }
-        if (pdf.localDataUrl) {
+
+        if (uploadedBlob && uploadedBlob.size > 0) {
+          const url = URL.createObjectURL(uploadedBlob);
           const a = document.createElement('a');
-          a.href = pdf.localDataUrl;
+          a.href = url;
           a.download = fileName;
           document.body.appendChild(a);
           a.click();
           a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
           showToast(`Downloading ${fileName}`, 'success');
           return;
         }
+
         const blob = buildSamplePdfBlob(pdf);
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1756,17 +1737,24 @@ ${xrefStart}
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`Downloading ${fileName}`, 'success');
+
+        if (pdf.url && /^https?:\/\//i.test(pdf.url.trim())) {
+          showToast(`Downloaded copy; online source: ${pdf.url.trim()}`, 'info');
+        } else {
+          showToast(`Downloading ${fileName}`, 'success');
+        }
       }
 
       // -------------------------------------------------------------------
-      // 9. ADMIN CONTROLS
+      // 9. ADMIN: STRUCTURE MODAL, PDF FORM & MEMBER ACCOUNTS
       // -------------------------------------------------------------------
       function populateUnitParentSelect(excludeId = null, selectedParentId = '') {
         const excluded = new Set(excludeId ? [excludeId, ...getDescendants(excludeId).map(d => d.id)] : []);
         const options = [`<option value="">— Top-Level Division —</option>`];
         state.orgUnits.forEach(u => {
-          if (!excluded.has(u.id)) options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
+          if (!excluded.has(u.id)) {
+            options.push(`<option value="${escapeHtml(u.id)}">${escapeHtml(u.title)}</option>`);
+          }
         });
         dom.unitParentSelect.innerHTML = options.join('');
         dom.unitParentSelect.value = selectedParentId || '';
@@ -1775,6 +1763,7 @@ ${xrefStart}
       function openUnitModal(mode, unitId = null, presetParentId = '') {
         if (!isAdmin()) return;
         dom.unitModalForm.reset();
+
         if (mode === 'edit' && unitId) {
           const unit = state.orgUnits.find(u => u.id === unitId);
           if (!unit) return;
@@ -1792,6 +1781,7 @@ ${xrefStart}
           const parentUnit = state.orgUnits.find(u => u.id === presetParentId);
           dom.unitColumnSelect.value = parentUnit?.column || 'left';
         }
+
         dom.unitModal.classList.remove('hidden');
         dom.unitTitleInput.focus();
       }
@@ -1805,19 +1795,31 @@ ${xrefStart}
         if (!isAdmin()) return;
         const unit = state.orgUnits.find(u => u.id === unitId);
         if (!unit) return;
+
         const descendants = getDescendants(unitId);
+        const idsToRemove = new Set([unitId, ...descendants.map(d => d.id)]);
         const titlesToRemove = new Set([unit.title, ...descendants.map(d => d.title)]);
 
+        // Re-parent direct children to deleted unit's parent
         state.orgUnits.forEach(u => {
-          if (u.parentId === unitId) u.parentId = unit.parentId || null;
+          if (u.parentId === unitId) {
+            u.parentId = unit.parentId || null;
+          }
         });
+
         state.orgUnits = state.orgUnits.filter(u => u.id !== unitId);
 
+        // Keep PDFs linked safely by reassigning removed department titles to first remaining unit or "General"
         const fallbackDept = state.orgUnits[0]?.title || 'General';
         state.pdfs.forEach(pdf => {
-          if (pdf.department === unit.title) pdf.department = fallbackDept;
+          if (pdf.department === unit.title) {
+            pdf.department = fallbackDept;
+          }
         });
-        if (titlesToRemove.has(state.selectedDepartment)) state.selectedDepartment = 'ALL';
+
+        if (titlesToRemove.has(state.selectedDepartment)) {
+          state.selectedDepartment = 'ALL';
+        }
 
         persistState();
         renderAll();
@@ -1830,9 +1832,11 @@ ${xrefStart}
         if (idx === -1) return;
         const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
         if (targetIdx < 0 || targetIdx >= state.orgUnits.length) return;
+
         const temp = state.orgUnits[idx];
         state.orgUnits[idx] = state.orgUnits[targetIdx];
         state.orgUnits[targetIdx] = temp;
+
         persistState();
         renderAll();
       }
@@ -1844,13 +1848,15 @@ ${xrefStart}
         dom.pdfSubmitBtn.textContent = 'Save Department PDF';
         dom.pdfCancelEditBtn.classList.add('hidden');
         dom.pdfSelectedFileLabel.textContent = '';
-        state.pendingPdfFile = null;
+        state.pendingUploadBlob = null;
+        state.pendingUploadFileName = '';
       }
 
       function startEditPdf(pdfId) {
         if (!isAdmin()) return;
         const pdf = state.pdfs.find(p => p.id === pdfId);
         if (!pdf) return;
+
         syncDepartmentSelectors();
         dom.pdfEditId.value = pdf.id;
         dom.pdfTitleInput.value = pdf.title;
@@ -1867,11 +1873,14 @@ ${xrefStart}
         dom.pdfTitleInput.focus();
       }
 
-      function deletePdf(pdfId) {
+      async function deletePdf(pdfId) {
         if (!isAdmin()) return;
         const pdf = state.pdfs.find(p => p.id === pdfId);
         state.pdfs = state.pdfs.filter(p => p.id !== pdfId);
-        if (dom.pdfEditId.value === pdfId) resetPdfForm();
+        await deletePdfBlobRecord(pdfId);
+        if (dom.pdfEditId.value === pdfId) {
+          resetPdfForm();
+        }
         persistState();
         renderAll();
         showToast(`Deleted "${pdf?.title || 'PDF'}"`, 'success');
@@ -1880,6 +1889,7 @@ ${xrefStart}
       function renderAdminPanel() {
         if (!isAdmin()) return;
 
+        // 1. Structure tree list
         dom.adminOrgTreeList.innerHTML = state.orgUnits.map((unit, idx) => `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
             <div class="min-w-0">
@@ -1895,6 +1905,7 @@ ${xrefStart}
           </div>
         `).join('');
 
+        // 2. PDF list
         dom.adminPdfList.innerHTML = state.pdfs.map(pdf => `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
             <div class="min-w-0">
@@ -1908,13 +1919,14 @@ ${xrefStart}
           </div>
         `).join('');
 
+        // 3. Users list (enforce single Admin account)
         dom.adminUsersList.innerHTML = state.users.map(u => {
           const isPrimaryAdmin = u.role === 'ADMIN';
           return `
             <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div class="min-w-0">
                 <span class="font-semibold text-slate-800 block truncate">${escapeHtml(u.name)}</span>
-                <span class="text-[11px] text-slate-500 block truncate">${escapeHtml(u.email)} • ${isPrimaryAdmin ? 'Admin' : 'Member'}</span>
+                <span class="text-[11px] text-slate-500 block truncate">${escapeHtml(u.email)} • ${isPrimaryAdmin ? 'Single Admin' : 'Read-Only Member'}</span>
               </div>
               ${isPrimaryAdmin
                 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">Admin</span>`
@@ -1928,7 +1940,6 @@ ${xrefStart}
       function renderKpis() {
         dom.kpiTotalUnits.textContent = String(state.orgUnits.length);
         dom.kpiTotalPdfs.textContent = String(state.pdfs.length);
-        dom.kpiTotalUploads.textContent = String(state.memberUploads.length);
         updateStorageIndicator();
       }
 
@@ -1936,46 +1947,41 @@ ${xrefStart}
         renderKpis();
         renderOrgView();
         renderPdfLibrary();
-        renderMemberUploads();
-        if (isAdmin()) renderAdminPanel();
+        if (isAdmin()) {
+          renderAdminPanel();
+        }
       }
 
       // -------------------------------------------------------------------
       // 10. EVENT LISTENERS
       // -------------------------------------------------------------------
-      function handleLoginSubmit(e) {
-        if (e) e.preventDefault();
+      dom.loginForm.addEventListener('submit', e => {
         e.preventDefault();
         const email = dom.loginEmail.value.trim().toLowerCase();
         const password = dom.loginPassword.value;
         const matched = state.users.find(
           u => u.email.trim().toLowerCase() === email && u.password === password
         );
+
         if (!matched) {
           dom.loginError.textContent = 'Invalid email address or password. Please verify your assigned credentials.';
           dom.loginError.classList.remove('hidden');
           return;
         }
         signInUser(matched);
-      }
-      dom.loginForm.addEventListener('submit', handleLoginSubmit);
-      const loginSubmitBtn = document.getElementById('login-submit-btn');
-      if (loginSubmitBtn) {
-        loginSubmitBtn.addEventListener('click', () => {
-          setTimeout(() => {
-            if (!state.currentUser && dom.loginEmail.value.trim() && dom.loginPassword.value) {
-              handleLoginSubmit();
-            }
-          }, 0);
-        });
-      }
+      });
 
       dom.logoutBtn.addEventListener('click', signOutUser);
-      dom.navTabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
+      dom.navTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Org unit clicks (filter PDFs or Admin actions)
       document.addEventListener('click', e => {
         const adminActionBtn = e.target.closest('[data-action]');
-        if (adminActionBtn && isAdmin()) {
+        if (adminActionBtn) {
+          if (!isAdmin()) return;
           const action = adminActionBtn.dataset.action;
           const id = adminActionBtn.dataset.id;
           if (action === 'add-child') openUnitModal('add', null, id);
@@ -2012,16 +2018,6 @@ ${xrefStart}
             renderAdminPanel();
             showToast(`Removed member ${targetUser.email}`, 'success');
           }
-          return;
-        }
-
-        const delUploadBtn = e.target.closest('[data-del-upload]');
-        if (delUploadBtn) {
-          const uploadId = delUploadBtn.dataset.delUpload;
-          state.memberUploads = state.memberUploads.filter(item => item.id !== uploadId);
-          persistState();
-          renderAll();
-          showToast('Removed uploaded file entry', 'success');
           return;
         }
 
@@ -2063,6 +2059,7 @@ ${xrefStart}
       dom.unitModalForm.addEventListener('submit', e => {
         e.preventDefault();
         if (!isAdmin()) return;
+
         const title = dom.unitTitleInput.value.trim();
         if (!title) return;
         const parentId = dom.unitParentSelect.value || null;
@@ -2080,8 +2077,16 @@ ${xrefStart}
             existing.column = column;
             existing.lead = lead;
             existing.description = description;
-            state.pdfs.forEach(p => { if (p.department === oldTitle) p.department = title; });
-            if (state.selectedDepartment === oldTitle) state.selectedDepartment = title;
+
+            // Update PDFs that referenced old department title
+            state.pdfs.forEach(p => {
+              if (p.department === oldTitle) {
+                p.department = title;
+              }
+            });
+            if (state.selectedDepartment === oldTitle) {
+              state.selectedDepartment = title;
+            }
             showToast(`Updated "${title}"`, 'success');
           }
         } else {
@@ -2101,6 +2106,7 @@ ${xrefStart}
         renderAll();
       });
 
+      // PDF search & department filter
       dom.pdfSearchInput.addEventListener('input', e => {
         state.searchQuery = e.target.value;
         renderPdfLibrary();
@@ -2122,10 +2128,18 @@ ${xrefStart}
       dom.pdfResetFiltersBtn.addEventListener('click', resetPdfFilters);
       dom.pdfEmptyResetBtn.addEventListener('click', resetPdfFilters);
 
+      // PDF file upload handler
       dom.pdfFileInput.addEventListener('change', e => {
-        const file = e.target.files?.[0] || null;
-        state.pendingPdfFile = file;
-        dom.pdfSelectedFileLabel.textContent = file ? `Selected: ${file.name}` : '';
+        const file = e.target.files?.[0];
+        if (!file) {
+          state.pendingUploadBlob = null;
+          state.pendingUploadFileName = '';
+          dom.pdfSelectedFileLabel.textContent = '';
+          return;
+        }
+        state.pendingUploadFileName = file.name;
+        state.pendingUploadBlob = file.slice(0, file.size, file.type || 'application/pdf');
+        dom.pdfSelectedFileLabel.textContent = `Selected: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
       });
 
       dom.pdfCancelEditBtn.addEventListener('click', resetPdfForm);
@@ -2140,22 +2154,17 @@ ${xrefStart}
         if (!title || !department || !description) return;
 
         const version = dom.pdfVersionInput.value.trim() || 'v1.0 • 2026';
-        let url = dom.pdfUrlInput.value.trim();
-        let fileName = dom.pdfSelectedFileLabel.textContent.replace(/^Current file:\s*|^Selected:\s*/i, '') || `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'document'}.pdf`;
-        const tags = dom.pdfTagsInput.value.split(',').map(t => t.trim()).filter(Boolean);
+        const url = dom.pdfUrlInput.value.trim();
+        const tags = dom.pdfTagsInput.value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
 
-        if (state.pendingPdfFile) {
-          fileName = state.pendingPdfFile.name;
-          if (isCloudEnabled()) {
-            try {
-              const uploaded = await uploadFileToBucket('admin-pdfs', state.pendingPdfFile, 'pdfs');
-              if (uploaded?.publicUrl) url = uploaded.publicUrl;
-            } catch (err) {
-              showToast(`Cloud PDF upload error: ${err.message}`, 'error');
-              return;
-            }
-          }
-        }
+        const selectedFile = dom.pdfFileInput.files?.[0];
+        const uploadBlob = selectedFile
+          ? selectedFile.slice(0, selectedFile.size, selectedFile.type || 'application/pdf')
+          : state.pendingUploadBlob;
+        const uploadFileName = selectedFile ? selectedFile.name : state.pendingUploadFileName;
 
         const editId = dom.pdfEditId.value;
         if (editId) {
@@ -2165,19 +2174,30 @@ ${xrefStart}
             target.department = department;
             target.version = version;
             target.url = url;
-            target.fileName = fileName;
             target.tags = tags;
             target.description = description;
+            if (uploadBlob && uploadBlob.size > 0) {
+              target.hasUploadedFile = true;
+              target.fileName = uploadFileName || target.fileName;
+              await savePdfBlobRecord(target.id, uploadBlob);
+            }
             showToast(`Updated "${title}"`, 'success');
           }
         } else {
+          const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'document';
+          const newId = `pdf-${Date.now()}`;
+          const hasFile = Boolean(uploadBlob && uploadBlob.size > 0);
+          if (hasFile) {
+            await savePdfBlobRecord(newId, uploadBlob);
+          }
           state.pdfs.unshift({
-            id: `pdf-${Date.now()}`,
+            id: newId,
             title,
             department,
             version,
             url,
-            fileName,
+            hasUploadedFile: hasFile,
+            fileName: uploadFileName || `${slug}.pdf`,
             tags,
             description
           });
@@ -2189,55 +2209,21 @@ ${xrefStart}
         renderAll();
       });
 
-      // Member file upload handler
-      dom.memberUploadForm.addEventListener('submit', async e => {
-        e.preventDefault();
-        if (!state.currentUser) return;
-
-        const title = dom.memberUploadTitle.value.trim();
-        const department = dom.memberUploadDept.value;
-        const file = dom.memberUploadFile.files?.[0];
-        if (!title || !department || !file) return;
-
-        let fileUrl = '';
-        if (isCloudEnabled()) {
-          try {
-            const uploaded = await uploadFileToBucket('member-uploads', file, 'submissions');
-            fileUrl = uploaded?.publicUrl || '';
-          } catch (err) {
-            showToast(`Upload error: ${err.message}`, 'error');
-            return;
-          }
-        }
-
-        state.memberUploads.unshift({
-          id: `up-${Date.now()}`,
-          title,
-          department,
-          fileName: file.name,
-          url: fileUrl,
-          uploadedByName: state.currentUser.name,
-          uploadedByEmail: state.currentUser.email,
-          uploadedAt: new Date().toLocaleString()
-        });
-
-        persistState();
-        dom.memberUploadForm.reset();
-        renderAll();
-        showToast(`Uploaded "${file.name}"`, 'success');
-      });
-
+      // Add member form
       dom.addMemberForm.addEventListener('submit', e => {
         e.preventDefault();
         if (!isAdmin()) return;
+
         const name = dom.memberNameInput.value.trim();
         const email = dom.memberEmailInput.value.trim().toLowerCase();
         const password = dom.memberPassInput.value;
         if (!name || !email || !password) return;
+
         if (state.users.some(u => u.email.toLowerCase() === email)) {
           showToast('An account with that email already exists.', 'error');
           return;
         }
+
         state.users.push({
           id: `member-${Date.now()}`,
           name,
@@ -2245,18 +2231,19 @@ ${xrefStart}
           password,
           role: 'MEMBER'
         });
+
         persistState();
         dom.addMemberForm.reset();
         renderAdminPanel();
-        showToast(`Added member ${email}`, 'success');
+        showToast(`Added read-only member ${email}`, 'success');
       });
 
+      // Reset defaults
       dom.adminResetDefaultsBtn.addEventListener('click', () => {
         if (!isAdmin()) return;
         const fresh = createDefaultData();
         state.orgUnits = fresh.orgUnits;
         state.pdfs = fresh.pdfs;
-        state.memberUploads = fresh.memberUploads;
         state.users = fresh.users;
         state.selectedDepartment = 'ALL';
         state.searchQuery = '';
@@ -2267,16 +2254,17 @@ ${xrefStart}
         showToast('Restored default structure and documents.', 'success');
       });
 
+      // Preview modal controls
       dom.previewModalClose.addEventListener('click', closePdfPreviewModal);
       dom.previewModalCloseBtn.addEventListener('click', closePdfPreviewModal);
       dom.previewDownloadBtn.addEventListener('click', () => {
-        if (state.activePreviewPdf) downloadPdf(state.activePreviewPdf.id);
+        if (state.activePreviewPdf) {
+          downloadPdf(state.activePreviewPdf.id);
+        }
       });
 
+      // Initial render
       renderAll();
-      if (isCloudEnabled()) {
-        pullCloudState().catch(() => {});
-      }
     })();
   </script>
 </body>
